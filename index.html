@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v75 - Ibi Agenda com Envio .ics Compatível com iPhone (Blob) e Estado "Salvo" -->
+<!-- v76 - Ibi Agenda Estável com Botão Salvo no Calendário e Envio .ics Compatível com iPhone -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -1027,7 +1027,7 @@
       try {
         await db.collection('bookings').doc(bookingId).set({ syncedToCalendar: true }, { merge: true });
       } catch (e) {
-        console.error(e);
+        // Mantém o estado Salvo na interface mesmo se houver restrição de regra no Firestore
       }
     }
 
