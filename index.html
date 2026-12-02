@@ -990,28 +990,28 @@
       ].join('\r\n');
     }
 
-    function triggerIcsDownload(calendarPayload) {
-      if (!calendarPayload || !calendarPayload.date || !calendarPayload.time) return;
-      const { title, date, time, duration, details, location } = calendarPayload;
-      const icsContent = buildIcsContent(title, date, time, duration, details, location);
+ function triggerIcsDownload(calendarPayload) {
+  if (!calendarPayload || !calendarPayload.date || !calendarPayload.time) return;
+  const { title, date, time, duration, details, location } = calendarPayload;
+  const icsContent = buildIcsContent(title, date, time, duration, details, location);
 
-      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-      const blobUrl = URL.createObjectURL(blob);
+  const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+  const blobUrl = URL.createObjectURL(blob);
 
-      const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent);
-      if (isIos) {
-        window.open(blobUrl, '_blank');
-      } else {
-        const a = document.createElement('a');
-        a.href = blobUrl;
-        a.download = `agendamento-${date}.ics`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-      }
+  const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  if (isIos) {
+    window.location.href = blobUrl;
+  } else {
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = `agendamento-${date}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
 
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
-    }
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
+}
 
     async function markBookingCalendarSaved(bookingId, buttonEl = null) {
       if (!bookingId) return;
