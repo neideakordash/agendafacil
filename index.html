@@ -1031,7 +1031,7 @@
       }
     }
 
-    window.handleCalendarSyncAction = async function(bookingId, type, buttonEl = null) {
+window.handleCalendarSyncAction = async function(bookingId, type, buttonEl = null) {
       const booking = allBookingsCache.find(b => b.id === bookingId) || staffBookingsCache[bookingId];
       if (!booking || !booking.date || !booking.time) return;
 
