@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v78 - Ibi Agenda com Interface Inicial em Blocos e Cartões Inspirada em SaaS Mobile -->
+<!-- v79 - Ibi Agenda Completo com Hero Interativa, Resumo de Valores Abaixo e Painel Organizado -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -41,22 +41,33 @@
 <body class="text-slate-800 min-h-screen flex flex-col antialiased pb-24 selection:bg-indigo-600 selection:text-white">
 
   <!-- CABEÇALHO SUPERIOR -->
-  <header class="bg-white border-b border-slate-200/80 sticky top-0 z-40">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.handleHeaderBrandClick()">
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/90 sticky top-0 z-40 shadow-2xs">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="window.handleHeaderBrandClick()">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-sm">
           <i class="fa-solid fa-scissors text-sm"></i>
         </div>
-        <h1 class="font-extrabold text-slate-900 text-lg tracking-tight" id="header-store-name">ibi agenda</h1>
+        <div class="flex items-center gap-2">
+          <h1 class="font-extrabold text-slate-900 text-lg tracking-tight" id="header-store-name">ibi agenda</h1>
+          <span id="header-badge-landing" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+            Serra da Ibiapaba
+          </span>
+        </div>
       </div>
 
-      <div id="header-landing-actions" class="hidden flex items-center gap-2">
-        <button onclick="window.toggleAdminView()" class="text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-full transition cursor-pointer flex items-center gap-1.5">
-          <i class="fa-solid fa-lock text-[10px]"></i> Entrar
+      <nav id="header-nav-links" class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-600">
+        <a href="#secoes-menu" class="hover:text-indigo-600 transition">Como funciona</a>
+        <a href="#recursos-nichos" class="hover:text-indigo-600 transition">Para seu salão</a>
+        <button type="button" onclick="window.openTutorial('merchant')" class="hover:text-indigo-600 transition cursor-pointer">Manual</button>
+      </nav>
+
+      <div id="header-landing-actions" class="hidden flex items-center gap-2 shrink-0">
+        <button onclick="window.toggleAdminView()" class="text-xs font-bold text-slate-700 hover:text-indigo-600 px-3 py-2 rounded-xl hover:bg-slate-100 transition cursor-pointer">
+          Entrar
         </button>
-        <a href="#secoes-menu" aria-label="Secções" class="w-9 h-9 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center justify-center text-xs">
-          <i class="fa-solid fa-bars"></i>
-        </a>
+        <button onclick="window.openRegisterMode()" class="text-xs font-extrabold bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white px-4 py-2 rounded-xl shadow-xs transition cursor-pointer">
+          7 dias grátis
+        </button>
       </div>
     </div>
   </header>
@@ -67,8 +78,136 @@
     <!-- LANDING / APRESENTAÇÃO EM BLOCOS E CARTÕES (QUANDO NÃO HÁ ?salao=) -->
     <div id="landing-container" class="hidden space-y-12">
 
-      <!-- 1. CARTÃO RESUMO ILUSTRATIVO DE CAIXA E AGENDA -->
-      <section class="max-w-md mx-auto">
+      <!-- 1. HERO AMIGÁVEL DE ALTA CONVERSÃO COM PRÉVIA INTERATIVA -->
+      <section class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/80 shadow-xs">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+          <!-- COLUNA ESQUERDA: PROMESSA, CTA E REDUÇÃO DE OBJEÇÃO -->
+          <div class="lg:col-span-6 space-y-5 text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">
+              <i class="fa-solid fa-location-dot"></i> Feito para salões e estúdios da Serra da Ibiapaba
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+              Agenda cheia, <span class="text-indigo-600">menos faltas</span> e seu dia mais leve.
+            </h2>
+
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Do atendimento individual ao salão com equipe: seu cliente escolhe serviço, profissional e horário livre pelo link, com lembretes no WhatsApp, encaixe manual e agenda do celular sem complicação.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <button onclick="window.openRegisterMode()" class="px-6 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-2xl text-xs shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
+                <i class="fa-solid fa-rocket"></i> Testar 7 Dias Grátis
+              </button>
+              <a href="#secoes-menu" class="px-5 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-2xl text-xs transition flex items-center justify-center gap-2">
+                Ver como funciona
+              </a>
+            </div>
+
+            <div class="space-y-1 pt-1 text-[11px] text-slate-500">
+              <p><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <b>7 dias grátis</b> para testar no seu salão • Depois apenas <b>R$ 50/mês</b>.</p>
+              <p>Sem instalar aplicativo pesado no celular do cliente.</p>
+            </div>
+          </div>
+
+          <!-- COLUNA DIREITA: SELETOR DE NICHO + MOCKUP DE AGENDA -->
+          <div class="lg:col-span-6 space-y-3">
+            <div class="flex items-center justify-between gap-2 bg-slate-50 p-2 rounded-2xl border border-slate-200/70">
+              <span class="text-[11px] font-bold text-slate-500 pl-2">Ver exemplo:</span>
+              <select id="hero-demo-niche" onchange="window.updateHeroDemoPreview()" class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 outline-none cursor-pointer">
+                <option value="salao">Salão de beleza</option>
+                <option value="barbearia">Barbearia</option>
+                <option value="unhas">Unhas e estética</option>
+              </select>
+            </div>
+
+            <div class="max-w-sm mx-auto rounded-[2rem] bg-gradient-to-b from-indigo-50/80 to-violet-50/70 p-3.5 border border-indigo-100 shadow-sm">
+              <div class="bg-white rounded-[1.5rem] p-4 border border-slate-100 shadow-2xs space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                  <div>
+                    <p id="hero-demo-day" class="text-[10px] font-bold text-slate-400 uppercase">Hoje • Agenda Online</p>
+                    <p id="hero-demo-title" class="text-sm font-extrabold text-slate-900">Studio Beleza</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">
+                    ● Link ativo
+                  </span>
+                </div>
+
+                <div id="hero-demo-slots" class="space-y-2 text-xs">
+                  <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex justify-between items-center">
+                    <div>
+                      <p class="font-bold text-slate-900">09:00 • Escova + Hidratação</p>
+                      <p class="text-[10px] text-slate-500">Profissional: Ana • Confirmado</p>
+                    </div>
+                    <span class="font-extrabold text-indigo-600 text-[11px]">R$ 75</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 flex justify-between items-center">
+                    <div>
+                      <p class="font-bold text-slate-900">10:30 • Corte Feminino</p>
+                      <p class="text-[10px] text-slate-500">Profissional: Carla • Novo pelo link</p>
+                    </div>
+                    <span class="font-extrabold text-slate-700 text-[11px]">R$ 50</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70 flex justify-between items-center">
+                    <div>
+                      <p class="font-bold text-emerald-900">14:00 • Horário livre</p>
+                      <p class="text-[10px] text-emerald-700">Disponível para agendar ou encaixar</p>
+                    </div>
+                    <button type="button" onclick="window.openRegisterMode()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10px] cursor-pointer">
+                      Testar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2. ATENDIMENTO NO WHATSAPP E CARTÕES COMPARATIVOS -->
+      <section id="secoes-menu" class="space-y-5 max-w-2xl mx-auto">
+        <div class="space-y-2 text-left">
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            Atendimento no WhatsApp: escolha o seu.
+          </h3>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            Confirmações, lembretes em 1 toque e link de agendamento para os clientes marcarem sozinhos.
+          </p>
+        </div>
+
+        <div class="rounded-3xl overflow-hidden border border-slate-200/80 shadow-xs bg-white">
+          <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800" alt="Atendimento em salão e barbearia" class="w-full h-52 sm:h-64 object-cover">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-2xs space-y-2">
+            <span class="text-xs font-bold text-slate-500">Lembretes rápidos</span>
+            <p class="text-2xl font-extrabold text-slate-900">Incluso</p>
+            <p class="text-xs text-slate-500">no seu teste de 7 dias</p>
+            <p class="text-xs text-slate-600 pt-1 leading-relaxed">
+              Confirmação e lembrete saem prontos para o número do cliente direto do seu painel.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-2xs space-y-2">
+            <span class="text-xs font-bold text-slate-500">Plano mensal</span>
+            <p class="text-2xl font-extrabold text-indigo-600">R$ 50/mês</p>
+            <p class="text-xs text-slate-500">após 7 dias grátis</p>
+            <p class="text-xs text-slate-600 pt-1 leading-relaxed">
+              Link exclusivo, equipe com acesso próprio, exceções por data e fechamento mensal.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. RESUMO ILUSTRATIVO DE CAIXA E AGENDA (MAIS ABAIXO) -->
+      <section class="max-w-md mx-auto space-y-2">
+        <div class="text-center space-y-1 pb-1">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Visão do dia a dia</span>
+          <h3 class="text-xl font-extrabold text-slate-900">Acompanhe o movimento do salão</h3>
+        </div>
         <div class="rounded-3xl p-4 bg-gradient-to-b from-violet-100/70 to-indigo-50/70 border border-indigo-100 shadow-sm space-y-3">
           <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-100 space-y-4">
             <div>
@@ -103,43 +242,7 @@
         </div>
       </section>
 
-      <!-- 2. ATENDIMENTO NO WHATSAPP E CARTÕES COMPARATIVOS -->
-      <section id="secoes-menu" class="space-y-5 max-w-2xl mx-auto">
-        <div class="space-y-2 text-left">
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Atendimento no WhatsApp: escolha o seu.
-          </h2>
-          <p class="text-sm text-slate-500 leading-relaxed">
-            Confirmações, lembretes em 1 toque e link de agendamento para os clientes marcarem sozinhos.
-          </p>
-        </div>
-
-        <div class="rounded-3xl overflow-hidden border border-slate-200/80 shadow-xs bg-white">
-          <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800" alt="Atendimento em salão e barbearia" class="w-full h-52 sm:h-64 object-cover">
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-2xs space-y-2">
-            <span class="text-xs font-bold text-slate-500">Lembretes rápidos</span>
-            <p class="text-2xl font-extrabold text-slate-900">Incluso</p>
-            <p class="text-xs text-slate-500">no seu teste de 7 dias</p>
-            <p class="text-xs text-slate-600 pt-1 leading-relaxed">
-              Confirmação e lembrete saem prontos para o número do cliente direto do seu painel.
-            </p>
-          </div>
-
-          <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-2xs space-y-2">
-            <span class="text-xs font-bold text-slate-500">Plano mensal</span>
-            <p class="text-2xl font-extrabold text-indigo-600">R$ 50/mês</p>
-            <p class="text-xs text-slate-500">após 7 dias grátis</p>
-            <p class="text-xs text-slate-600 pt-1 leading-relaxed">
-              Link exclusivo, equipe com acesso próprio, exceções por data e fechamento mensal.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. BLOCO ESCURO DE CONTROLE E ORGANIZAÇÃO -->
+      <!-- 4. BLOCO ESCURO DE CONTROLE E ORGANIZAÇÃO -->
       <section class="max-w-2xl mx-auto rounded-3xl bg-slate-950 text-white p-6 sm:p-8 shadow-lg space-y-4">
         <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-indigo-300">
           IBI AGENDA • GESTÃO DO SALÃO
@@ -157,8 +260,8 @@
         </div>
       </section>
 
-      <!-- 4. GRADE DE NICHOS ("FEITO PARA O SEU NEGÓCIO") -->
-      <section class="max-w-2xl mx-auto space-y-5">
+      <!-- 5. GRADE DE NICHOS ("FEITO PARA O SEU NEGÓCIO") -->
+      <section id="recursos-nichos" class="max-w-2xl mx-auto space-y-5">
         <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
           Feito para o seu negócio.
         </h3>
@@ -226,7 +329,7 @@
         </div>
       </section>
 
-      <!-- 5. DIFERENCIAIS E PROVA SOCIAL -->
+      <!-- 6. DIFERENCIAIS E PROVA SOCIAL -->
       <section class="max-w-2xl mx-auto space-y-5">
         <div class="space-y-1.5">
           <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -572,286 +675,427 @@
           </div>
         </div>
 
-        <!-- PAINEL COMPLETO DO DONO DO SALÃO -->
-        <div id="owner-full-panel" class="space-y-4">
-          <!-- KIT DE DIVULGAÇÃO (QR CODE + TEXTOS PRONTOS) -->
-          <div class="bg-white rounded-2xl border border-violet-100 shadow-sm overflow-hidden">
-            <button onclick="window.toggleSection('section-share-kit')" class="w-full p-4 flex justify-between items-center bg-violet-50/50 hover:bg-violet-50 font-bold text-xs text-violet-900 cursor-pointer">
-              <span><i class="fa-solid fa-qrcode mr-2 text-violet-600"></i> Divulgar Meu Link (QR Code, Bio do Instagram e WhatsApp)</span>
-              <i id="icon-section-share-kit" class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div id="section-share-kit" class="p-5 hidden space-y-4 text-xs">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-                <div class="flex flex-col items-center justify-center p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
-                  <div id="salon-qrcode-box"></div>
-                  <span class="text-[10px] text-slate-500 text-center">Aponte a câmera para abrir a agenda</span>
+        <!-- PAINEL COMPLETO DO DONO DO SALÃO (ORGANIZADO PARA O DIA A DIA) -->
+        <div id="owner-full-panel" class="space-y-5">
+
+          <!-- CHECKLIST DE INÍCIO RÁPIDO (3 PASSOS PARA COMEÇAR SEM DÚVIDA) -->
+          <div id="onboarding-checklist-card" class="bg-white rounded-2xl border border-indigo-100 shadow-2xs p-4 space-y-3 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-extrabold text-slate-900 text-sm">Primeiros passos do seu salão</h3>
+                <p class="text-[11px] text-slate-500">Siga estes 3 passos simples para deixar sua agenda pronta para os clientes.</p>
+              </div>
+              <span id="onboarding-progress-badge" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold text-[10px] shrink-0">0/3 concluídos</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button type="button" id="step-1-profile" onclick="window.openQuickSection('section-profile')" class="p-3 rounded-xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-200/80 text-left transition cursor-pointer flex items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold text-slate-800">1. Dados e Link</p>
+                  <p class="text-[10px] text-slate-500">Nome, WhatsApp e link curto</p>
                 </div>
-                <div class="space-y-3">
+                <span class="font-bold text-indigo-600">Configurar</span>
+              </button>
+
+              <button type="button" id="step-2-staff-service" onclick="window.openQuickSection('section-staff')" class="p-3 rounded-xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-200/80 text-left transition cursor-pointer flex items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold text-slate-800">2. Equipe e Serviços</p>
+                  <p class="text-[10px] text-slate-500">Profissionais e procedimentos</p>
+                </div>
+                <span class="font-bold text-amber-600">Pendente</span>
+              </button>
+
+              <button type="button" id="step-3-share" onclick="window.openQuickSection('section-share-kit')" class="p-3 rounded-xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-200/80 text-left transition cursor-pointer flex items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold text-slate-800">3. Divulgar Link</p>
+                  <p class="text-[10px] text-slate-500">QR Code, Instagram e WhatsApp</p>
+                </div>
+                <span class="font-bold text-slate-400">Aguardando</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ÁREA 1: ROTINA DO DIA A DIA -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Rotina do dia a dia</span>
+              <span class="text-[11px] text-slate-400">Encaixes, agenda e fechamento</span>
+            </div>
+
+            <!-- ENCAIXE / AGENDAMENTO MANUAL -->
+            <div class="bg-white rounded-2xl border border-indigo-100 shadow-sm overflow-hidden">
+              <button onclick="window.toggleSection('section-manual-booking')" class="w-full p-4 flex justify-between items-center bg-indigo-50/50 hover:bg-indigo-50 font-bold text-xs text-indigo-900 cursor-pointer">
+                <span><i class="fa-solid fa-calendar-plus mr-2 text-indigo-600"></i> <span id="manual-booking-header-title">Encaixe Manual (Marcar Cliente no Balcão Até o Fechamento)</span></span>
+                <i id="icon-section-manual-booking" class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div id="section-manual-booking" class="p-5 hidden space-y-4">
+                <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                  <h3 id="manual-booking-form-title" class="font-bold text-slate-900 text-xs uppercase tracking-wider">Novo Agendamento Manual</h3>
+                  <button type="button" id="btn-cancel-edit-manual" onclick="window.cancelEditManualBooking()" class="hidden text-[10px] text-rose-500 font-bold underline cursor-pointer">Cancelar Edição</button>
+                </div>
+                <form onsubmit="window.saveManualBooking(event)" class="space-y-3 text-xs">
+                  <input type="hidden" id="editing-manual-booking-id" value="">
                   <div>
-                    <label class="block font-bold text-slate-700 mb-1">Texto pronto para Bio do Instagram</label>
-                    <textarea id="promo-bio-text" rows="2" readonly class="w-full p-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] text-slate-700 outline-none"></textarea>
-                    <button type="button" onclick="window.copyPromoText('promo-bio-text')" class="mt-1 px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold rounded-lg text-[10px] cursor-pointer">Copiar Bio</button>
+                    <label class="block font-bold text-slate-700 mb-1">Nome do Cliente *</label>
+                    <input type="text" id="manual-client-name" placeholder="Nome Completo" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none font-semibold">
                   </div>
                   <div>
-                    <label class="block font-bold text-slate-700 mb-1">Texto pronto para WhatsApp / Clientes</label>
-                    <textarea id="promo-wpp-text" rows="3" readonly class="w-full p-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] text-slate-700 outline-none"></textarea>
-                    <button type="button" onclick="window.copyPromoText('promo-wpp-text')" class="mt-1 px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-lg text-[10px] cursor-pointer">Copiar Mensagem WhatsApp</button>
+                    <label class="block font-bold text-slate-700 mb-1">WhatsApp do Cliente</label>
+                    <input type="tel" id="manual-client-phone" placeholder="(00) 00000-0000" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none font-semibold">
                   </div>
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1.5">Selecione o(s) Serviço(s) por Categoria *</label>
+                    <div id="manual-services-checkboxes" class="space-y-2 max-h-48 overflow-y-auto p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
+                      <p class="text-[10px] text-slate-400">Carregando serviços...</p>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Selecione o Profissional</label>
+                    <select id="manual-staff-select" required onchange="window.renderManualTimeSlots()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                      <option value="">Carregando profissionais...</option>
+                    </select>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div>
+                      <label class="block font-bold text-slate-700 mb-1">Data</label>
+                      <input type="date" id="manual-booking-date" required onchange="window.renderManualTimeSlots()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                    </div>
+                    <div>
+                      <label class="block font-bold text-slate-700 mb-1">Horários Disponíveis (Até o Fechamento)</label>
+                      <div id="manual-time-slots-container" class="grid grid-cols-3 gap-1.5 max-h-36 overflow-y-auto p-2 bg-slate-50 border border-slate-200 rounded-xl">
+                        <p class="text-[10px] text-slate-400 col-span-3 text-center py-2">Selecione serviços, profissional e data.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="submit" id="btn-save-manual-booking" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl cursor-pointer">Salvar Agendamento Manual</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- AGENDAMENTOS, FILTROS, HISTÓRICO E FECHAMENTO -->
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+              <button onclick="window.toggleSection('section-bookings')" class="w-full p-4 flex justify-between items-center bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800 cursor-pointer">
+                <span><i class="fa-solid fa-calendar-check mr-2 text-indigo-600"></i> Agenda, Clientes e Fechamento (Hoje, Data Única, Período e Mês)</span>
+                <i id="icon-section-bookings" class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div id="section-bookings" class="p-5 hidden space-y-4 text-xs">
+                
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pb-3 border-b border-slate-100">
+                  <button onclick="window.filterBookings('today')" class="py-2 px-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold rounded-xl cursor-pointer">📅 Hoje</button>
+                  <button onclick="window.filterBookings('single')" class="py-2 px-3 bg-violet-50 hover:bg-violet-100 text-violet-700 font-bold rounded-xl cursor-pointer">🎯 Data Única</button>
+                  <button onclick="window.filterBookings('period')" class="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl cursor-pointer">🔍 Período</button>
+                  <button onclick="window.filterBookings('monthly')" class="py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-xl cursor-pointer">📊 Mês</button>
+                </div>
+
+                <div id="filter-single-box" class="hidden p-3 bg-violet-50/50 border border-violet-100 rounded-xl space-y-2">
+                  <span class="font-bold text-violet-900">Selecione a Data Específica:</span>
+                  <div class="flex gap-2">
+                    <input type="date" id="filter-single-date" class="flex-grow px-2 py-1.5 bg-white border border-violet-200 rounded-lg">
+                    <button onclick="window.applySingleDateFilter()" class="px-4 py-1.5 bg-violet-600 text-white font-bold rounded-lg cursor-pointer">Filtrar Data</button>
+                  </div>
+                </div>
+
+                <div id="filter-period-box" class="hidden p-3 bg-slate-50 rounded-xl space-y-2">
+                  <span class="font-bold text-slate-700">Selecione o Período:</span>
+                  <div class="grid grid-cols-2 gap-2">
+                    <input type="date" id="filter-start-date" class="px-2 py-1.5 bg-white border border-slate-200 rounded-lg">
+                    <input type="date" id="filter-end-date" class="px-2 py-1.5 bg-white border border-slate-200 rounded-lg">
+                  </div>
+                  <button onclick="window.applyPeriodFilter()" class="w-full py-1.5 bg-indigo-600 text-white font-bold rounded-lg cursor-pointer">Filtrar Período</button>
+                </div>
+
+                <div id="filter-monthly-box" class="hidden p-3 bg-emerald-50/50 border border-emerald-100 rounded-xl space-y-2">
+                  <span class="font-bold text-emerald-900">Selecione o Mês e Ano:</span>
+                  <div class="flex gap-2">
+                    <input type="month" id="filter-month-input" class="flex-grow px-2 py-1.5 bg-white border border-emerald-200 rounded-lg">
+                    <button onclick="window.applyMonthlyClosing()" class="px-4 py-1.5 bg-emerald-600 text-white font-bold rounded-lg cursor-pointer">Calcular Fechamento</button>
+                  </div>
+                  <div id="monthly-summary-result" class="pt-2 text-emerald-900 font-semibold"></div>
+                </div>
+
+                <div class="flex gap-2 pt-2">
+                  <input type="text" id="admin-search-client-name" placeholder="Buscar histórico pelo nome do cliente..." class="flex-grow px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                  <button onclick="window.adminSearchClientHistory()" class="px-4 py-2 bg-indigo-600 text-white font-bold rounded-xl cursor-pointer">Buscar Nome</button>
+                </div>
+                <div id="admin-client-history-result" class="space-y-2"></div>
+
+                <div class="pt-4 border-t border-slate-100">
+                  <h4 class="font-bold text-slate-900 mb-3 text-xs uppercase" id="admin-bookings-title">Agendamentos Recentes</h4>
+                  <div id="admin-bookings-list" class="space-y-2"></div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- BLOCO 0: AGENDAMENTO MANUAL (CRIAR OU EDITAR) -->
-          <div class="bg-white rounded-2xl border border-indigo-100 shadow-sm overflow-hidden">
-            <button onclick="window.toggleSection('section-manual-booking')" class="w-full p-4 flex justify-between items-center bg-indigo-50/50 hover:bg-indigo-50 font-bold text-xs text-indigo-900 cursor-pointer">
-              <span><i class="fa-solid fa-calendar-plus mr-2 text-indigo-600"></i> <span id="manual-booking-header-title">Novo Agendamento Manual (Qualquer Serviço Até o Fechamento)</span></span>
-              <i id="icon-section-manual-booking" class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div id="section-manual-booking" class="p-5 hidden space-y-4">
-              <div class="flex justify-between items-center border-b border-slate-100 pb-2">
-                <h3 id="manual-booking-form-title" class="font-bold text-slate-900 text-xs uppercase tracking-wider">Novo Agendamento Manual</h3>
-                <button type="button" id="btn-cancel-edit-manual" onclick="window.cancelEditManualBooking()" class="hidden text-[10px] text-rose-500 font-bold underline cursor-pointer">Cancelar Edição</button>
-              </div>
-              <form onsubmit="window.saveManualBooking(event)" class="space-y-3 text-xs">
-                <input type="hidden" id="editing-manual-booking-id" value="">
-                <div>
-                  <label class="block font-bold text-slate-700 mb-1">Nome do Cliente *</label>
-                  <input type="text" id="manual-client-name" placeholder="Nome Completo" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none font-semibold">
-                </div>
-                <div>
-                  <label class="block font-bold text-slate-700 mb-1">WhatsApp do Cliente</label>
-                  <input type="tel" id="manual-client-phone" placeholder="(00) 00000-0000" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none font-semibold">
-                </div>
-                <div>
-                  <label class="block font-bold text-slate-700 mb-1.5">Selecione o(s) Serviço(s) por Categoria *</label>
-                  <div id="manual-services-checkboxes" class="space-y-2 max-h-48 overflow-y-auto p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
-                    <p class="text-[10px] text-slate-400">Carregando serviços...</p>
+          <!-- ÁREA 2: DIVULGAÇÃO E TEXTOS PRONTOS -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Divulgação e mensagens</span>
+              <span class="text-[11px] text-slate-400">QR Code e textos prontos</span>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-violet-100 shadow-sm overflow-hidden">
+              <button onclick="window.toggleSection('section-share-kit')" class="w-full p-4 flex justify-between items-center bg-violet-50/50 hover:bg-violet-50 font-bold text-xs text-violet-900 cursor-pointer">
+                <span><i class="fa-solid fa-qrcode mr-2 text-violet-600"></i> Divulgar Meu Link (QR Code, Bio do Instagram e WhatsApp)</span>
+                <i id="icon-section-share-kit" class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div id="section-share-kit" class="p-5 hidden space-y-4 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                  <div class="flex flex-col items-center justify-center p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
+                    <div id="salon-qrcode-box"></div>
+                    <span class="text-[10px] text-slate-500 text-center">Aponte a câmera para abrir a agenda</span>
+                  </div>
+                  <div class="space-y-3">
+                    <div>
+                      <label class="block font-bold text-slate-700 mb-1">Texto pronto para Bio do Instagram</label>
+                      <textarea id="promo-bio-text" rows="2" readonly class="w-full p-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] text-slate-700 outline-none"></textarea>
+                      <button type="button" onclick="window.copyPromoText('promo-bio-text')" class="mt-1 px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold rounded-lg text-[10px] cursor-pointer">Copiar Bio</button>
+                    </div>
+                    <div>
+                      <label class="block font-bold text-slate-700 mb-1">Texto pronto para WhatsApp / Clientes</label>
+                      <textarea id="promo-wpp-text" rows="3" readonly class="w-full p-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] text-slate-700 outline-none"></textarea>
+                      <button type="button" onclick="window.copyPromoText('promo-wpp-text')" class="mt-1 px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-lg text-[10px] cursor-pointer">Copiar Mensagem WhatsApp</button>
+                    </div>
                   </div>
                 </div>
-                <div>
-                  <label class="block font-bold text-slate-700 mb-1">Selecione o Profissional</label>
-                  <select id="manual-staff-select" required onchange="window.renderManualTimeSlots()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                    <option value="">Carregando profissionais...</option>
-                  </select>
-                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-violet-100 shadow-sm overflow-hidden">
+              <button onclick="window.toggleSection('section-ai-copywriter')" class="w-full p-4 flex justify-between items-center bg-violet-50/40 hover:bg-violet-50 font-bold text-xs text-violet-900 cursor-pointer">
+                <span><i class="fa-solid fa-wand-magic-sparkles mr-2 text-violet-600"></i> Gerador de Textos com IA (WhatsApp, Encaixes e Instagram)</span>
+                <i id="icon-section-ai-copywriter" class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div id="section-ai-copywriter" class="p-5 hidden space-y-3 text-xs">
+                <p class="text-[11px] text-slate-500">
+                  Gere mensagens prontas com o nome do seu salão, serviços e link de agendamento. Funciona na hora mesmo sem chave configurada e usa a Gemini API se você informar uma chave abaixo.
+                </p>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
-                    <label class="block font-bold text-slate-700 mb-1">Data</label>
-                    <input type="date" id="manual-booking-date" required onchange="window.renderManualTimeSlots()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                    <label class="block font-bold text-slate-700 mb-1">Objetivo do texto</label>
+                    <select id="ai-text-goal" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                      <option value="divulgar_link">Divulgar link de agendamento</option>
+                      <option value="encaixe_hoje">Avisar vaga de encaixe hoje</option>
+                      <option value="reativar_clientes">Reativar clientes que sumiram</option>
+                      <option value="combo_promocao">Destacar serviços e preços</option>
+                      <option value="legenda_instagram">Legenda para Instagram</option>
+                    </select>
                   </div>
+
                   <div>
-                    <label class="block font-bold text-slate-700 mb-1">Horários Disponíveis (Até o Fechamento)</label>
-                    <div id="manual-time-slots-container" class="grid grid-cols-3 gap-1.5 max-h-36 overflow-y-auto p-2 bg-slate-50 border border-slate-200 rounded-xl">
-                      <p class="text-[10px] text-slate-400 col-span-3 text-center py-2">Selecione serviços, profissional e data.</p>
-                    </div>
+                    <label class="block font-bold text-slate-700 mb-1">Estilo da mensagem</label>
+                    <select id="ai-text-tone" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                      <option value="amigavel">Acolhedor e próximo</option>
+                      <option value="direto">Curto e direto</option>
+                      <option value="urgente">Destaque de vaga rápida</option>
+                    </select>
                   </div>
                 </div>
-                <button type="submit" id="btn-save-manual-booking" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl cursor-pointer">Salvar Agendamento Manual</button>
-              </form>
+
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Detalhe extra (opcional)</label>
+                  <input type="text" id="ai-text-custom-note" placeholder="Ex.: abriu vaga às 15h com a manicure ou escova com desconto na terça" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                </div>
+
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 mb-1">Chave Gemini API (Opcional — salva apenas neste navegador)</label>
+                  <input type="password" id="ai-gemini-api-key" placeholder="Cole sua chave Gemini se quiser geração via API" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none text-[11px]">
+                </div>
+
+                <button type="button" id="btn-generate-ai-text" onclick="window.generateMerchantAiText()" class="w-full py-2.5 bg-violet-600 hover:bg-violet-700 text-white font-bold rounded-xl cursor-pointer flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Gerar Texto Agora</span>
+                </button>
+
+                <div id="ai-generated-output-box" class="hidden pt-2 space-y-2">
+                  <label class="block font-bold text-slate-700">Texto pronto:</label>
+                  <textarea id="ai-generated-textarea" rows="5" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 outline-none"></textarea>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="window.copyPromoText('ai-generated-textarea')" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold rounded-xl text-[11px] cursor-pointer flex items-center gap-1">
+                      <i class="fa-solid fa-copy"></i> Copiar Texto
+                    </button>
+                    <button type="button" onclick="window.shareAiTextWhatsApp()" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-xl text-[11px] cursor-pointer flex items-center gap-1">
+                      <i class="fa-brands fa-whatsapp"></i> Enviar no WhatsApp
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- BLOCO 1: PERFIL, SLUG AMIGÁVEL, ENDEREÇO, LINK DE PAGAMENTO E EXPEDIENTE -->
-          <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-            <button onclick="window.toggleSection('section-profile')" class="w-full p-4 flex justify-between items-center bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800 cursor-pointer">
-              <span><i class="fa-solid fa-store mr-2 text-indigo-600"></i> Perfil, Slug Amigável, Endereço, Pagamento e Expediente</span>
-              <i id="icon-section-profile" class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div id="section-profile" class="p-5 hidden space-y-4">
-              <form onsubmit="window.saveStoreSettings(event)" class="space-y-3 text-xs">
-                <input type="text" id="store-name-input" placeholder="Nome do Salão" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                <input type="text" id="store-slug-input" placeholder="Link Curto / Slug (ex: raicabeleireiros)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none lowercase">
-                <input type="text" id="store-address-input" placeholder="Endereço Completo" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                <input type="text" id="store-whatsapp-input" placeholder="WhatsApp Principal (5511999999999)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                <input type="url" id="store-social-input" placeholder="Link Instagram" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                <input type="url" id="store-facebook-input" placeholder="Link do Facebook" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                <input type="url" id="store-payment-input" placeholder="Link de Pagamento / Pix (Mercado Pago, Stripe, etc.)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                <input type="file" id="store-logo-file" accept="image/*" class="w-full text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-700">
-                
-                <div class="pt-2 border-t border-slate-100 space-y-2">
-                  <span class="font-bold text-indigo-600">Horários Padrão por Dia da Semana</span>
-                  <div id="schedule-config-container" class="space-y-2"></div>
-                </div>
+          <!-- ÁREA 3: CONFIGURAÇÕES DO SALÃO -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Configurações do salão</span>
+              <span class="text-[11px] text-slate-400">Perfil, equipe e serviços</span>
+            </div>
 
-                <button type="submit" class="w-full py-2 bg-slate-900 text-white font-bold rounded-xl cursor-pointer">Salvar Perfil</button>
-              </form>
+            <!-- PERFIL, LINK CURTO, ENDEREÇO, PAGAMENTO, EXPEDIENTE E EXCEÇÕES -->
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+              <button onclick="window.toggleSection('section-profile')" class="w-full p-4 flex justify-between items-center bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800 cursor-pointer">
+                <span><i class="fa-solid fa-store mr-2 text-indigo-600"></i> Dados do Salão, Link Curto, Horários e Exceções por Data</span>
+                <i id="icon-section-profile" class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div id="section-profile" class="p-5 hidden space-y-4">
+                <p class="text-[11px] text-slate-500">Preencha o nome, o link curto do seu salão e o WhatsApp para os clientes encontrarem e confirmarem horários.</p>
+                <form onsubmit="window.saveStoreSettings(event)" class="space-y-3 text-xs">
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Nome do Salão *</label>
+                    <input type="text" id="store-name-input" placeholder="Ex: Studio Beleza ou Raí Cabeleireiros" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                  </div>
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Link Curto do Salão (sem espaços ou acentos)</label>
+                    <input type="text" id="store-slug-input" placeholder="Ex: raicabeleireiros" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none lowercase">
+                  </div>
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">WhatsApp Principal (com DDD e 55)</label>
+                    <input type="text" id="store-whatsapp-input" placeholder="Ex: 5588999999999" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                  </div>
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">Endereço do Salão</label>
+                    <input type="text" id="store-address-input" placeholder="Rua, número e bairro/cidade" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                  </div>
+                  <div class="pt-1 space-y-2">
+                    <span class="block text-[11px] font-bold text-slate-500">Opcionais (Instagram, Facebook, Pagamento e Logotipo):</span>
+                    <input type="url" id="store-social-input" placeholder="Link do Instagram (opcional)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                    <input type="url" id="store-facebook-input" placeholder="Link do Facebook (opcional)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                    <input type="url" id="store-payment-input" placeholder="Link de Pagamento / Pix (opcional)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                    <input type="file" id="store-logo-file" accept="image/*" class="w-full text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-700">
+                  </div>
+                  
+                  <div class="pt-2 border-t border-slate-100 space-y-2">
+                    <span class="font-bold text-indigo-600">Horários Padrão por Dia da Semana</span>
+                    <div id="schedule-config-container" class="space-y-2"></div>
+                  </div>
 
-              <!-- EXCEÇÕES DE HORÁRIO POR DATA E POR PROFISSIONAL -->
-              <div class="pt-4 border-t border-slate-200 space-y-3">
-                <div>
-                  <h4 class="font-bold text-amber-800 text-xs">Exceções de Horário por Data e Profissional</h4>
-                  <p class="text-[11px] text-slate-500">Ex.: manicure ou cabeleireiro atendendo só à tarde no dia 26, sem alterar outros dias ou colegas.</p>
-                </div>
-                <form onsubmit="window.saveDateException(event)" class="p-3 bg-amber-50/60 border border-amber-200 rounded-xl space-y-2 text-xs">
-                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <div>
-                      <label class="block font-bold text-slate-700 mb-1">Profissional *</label>
-                      <select id="exception-staff-select" required class="w-full px-2.5 py-1.5 bg-white border border-amber-200 rounded-lg">
-                        <option value="">Selecione...</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label class="block font-bold text-slate-700 mb-1">Data da Exceção *</label>
-                      <input type="date" id="exception-date-input" required class="w-full px-2.5 py-1.5 bg-white border border-amber-200 rounded-lg">
-                    </div>
-                    <div class="flex items-end pb-1">
-                      <label class="font-bold text-slate-800 flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" id="exception-active-input" checked onchange="window.toggleExceptionTimeInputs()" class="rounded text-indigo-600">
-                        Atende nesta data
-                      </label>
-                    </div>
-                  </div>
-                  <div id="exception-times-box" class="grid grid-cols-2 gap-2">
-                    <div>
-                      <label class="block text-[10px] text-slate-600 mb-0.5">Início</label>
-                      <input type="time" id="exception-open-input" value="13:00" class="w-full px-2 py-1 bg-white border border-amber-200 rounded-lg text-[11px]">
-                    </div>
-                    <div>
-                      <label class="block text-[10px] text-slate-600 mb-0.5">Fim</label>
-                      <input type="time" id="exception-close-input" value="18:00" class="w-full px-2 py-1 bg-white border border-amber-200 rounded-lg text-[11px]">
-                    </div>
-                  </div>
-                  <button type="submit" class="w-full py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl cursor-pointer">+ Salvar Exceção do Profissional</button>
+                  <button type="submit" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl cursor-pointer">Salvar Dados do Salão</button>
                 </form>
-                <div id="date-exceptions-list" class="space-y-1.5"></div>
-              </div>
-            </div>
-          </div>
 
-          <!-- BLOCO 2: PROFISSIONAIS (CRIAR OU EDITAR + LOGIN INDIVIDUAL) -->
-          <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-            <button onclick="window.toggleSection('section-staff')" class="w-full p-4 flex justify-between items-center bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800 cursor-pointer">
-              <span><i class="fa-solid fa-user-plus mr-2 text-indigo-600"></i> <span id="staff-form-header-title">Cadastrar e Editar Profissionais (Manicure, Cabeleireiro e Login Individual)</span></span>
-              <i id="icon-section-staff" class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div id="section-staff" class="p-5 hidden space-y-4">
-              <div class="flex justify-between items-center border-b border-slate-100 pb-2">
-                <h3 id="staff-form-title" class="font-bold text-slate-900 text-xs uppercase tracking-wider">Novo Profissional</h3>
-                <button type="button" id="btn-cancel-edit-staff" onclick="window.cancelEditStaff()" class="hidden text-[10px] text-rose-500 font-bold underline cursor-pointer">Cancelar Edição</button>
-              </div>
-              <form onsubmit="window.saveStaff(event)" class="space-y-3 text-xs">
-                <input type="hidden" id="editing-staff-id" value="">
-                <input type="text" id="staff-name" placeholder="Nome do Profissional" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                <input type="text" id="staff-role" placeholder="Cargo/Especialidade (ex: Manicure, Cabeleireiro)" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                <input type="email" id="staff-email" placeholder="E-mail de Login do Profissional (para agenda própria)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                <input type="text" id="staff-whatsapp" placeholder="WhatsApp Direto do Profissional (55DD9XXXXXXXX)" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                <div>
-                  <label class="block text-[10px] text-slate-400 mb-1">Foto do Profissional (Opcional na edição)</label>
-                  <input type="file" id="staff-photo-file" accept="image/*" class="w-full text-slate-500">
-                </div>
-                <button type="submit" id="btn-save-staff" class="w-full py-2 bg-indigo-600 text-white font-bold rounded-xl cursor-pointer">+ Adicionar Profissional</button>
-              </form>
-              <div class="pt-2 border-t border-slate-100"><div id="admin-staff-list" class="space-y-2"></div></div>
-            </div>
-          </div>
-
-          <!-- BLOCO 3: SERVIÇOS POR CATEGORIA E INTERVALOS -->
-          <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-            <button onclick="window.toggleSection('section-service')" class="w-full p-4 flex justify-between items-center bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800 cursor-pointer">
-              <span><i class="fa-solid fa-scissors mr-2 text-indigo-600"></i> <span id="service-form-header-title">Gerenciar e Cadastrar Serviços por Categoria</span></span>
-              <i id="icon-section-service" class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div id="section-service" class="p-5 hidden space-y-4">
-              <div class="flex justify-between items-center border-b border-slate-100 pb-2">
-                <h3 id="service-form-title" class="font-bold text-slate-900 text-xs uppercase tracking-wider">Novo Serviço</h3>
-                <button type="button" id="btn-cancel-edit" onclick="window.cancelEditService()" class="hidden text-[10px] text-rose-500 font-bold underline cursor-pointer">Cancelar Edição</button>
-              </div>
-              <form onsubmit="window.saveService(event)" class="space-y-3 text-xs">
-                <input type="hidden" id="editing-service-id" value="">
-                <div>
-                  <label class="block text-[10px] text-slate-500 mb-1">Categoria (ex: Cabelo, Unhas, Estética)</label>
-                  <input type="text" id="service-category" placeholder="Ex: Cabelo ou Unhas" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                </div>
-                <input type="text" id="service-name" placeholder="Nome do Serviço" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                
-                <div class="grid grid-cols-2 gap-2">
+                <!-- EXCEÇÕES DE HORÁRIO POR DATA E POR PROFISSIONAL -->
+                <div class="pt-4 border-t border-slate-200 space-y-3">
                   <div>
-                    <label class="block text-[10px] text-slate-500 mb-1">Ordem / Posição</label>
-                    <input type="number" id="service-order" placeholder="0" value="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                    <h4 class="font-bold text-amber-800 text-xs">Exceções de Horário por Data e Profissional</h4>
+                    <p class="text-[11px] text-slate-500">Ex.: dia 26 atendendo só à tarde (13h às 18h) para um profissional, sem alterar os outros dias.</p>
                   </div>
+                  <form onsubmit="window.saveDateException(event)" class="p-3 bg-amber-50/60 border border-amber-200 rounded-xl space-y-2 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      <div>
+                        <label class="block font-bold text-slate-700 mb-1">Profissional *</label>
+                        <select id="exception-staff-select" required class="w-full px-2.5 py-1.5 bg-white border border-amber-200 rounded-lg">
+                          <option value="">Selecione...</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block font-bold text-slate-700 mb-1">Data da Exceção *</label>
+                        <input type="date" id="exception-date-input" required class="w-full px-2.5 py-1.5 bg-white border border-amber-200 rounded-lg">
+                      </div>
+                      <div class="flex items-end pb-1">
+                        <label class="font-bold text-slate-800 flex items-center gap-1.5 cursor-pointer">
+                          <input type="checkbox" id="exception-active-input" checked onchange="window.toggleExceptionTimeInputs()" class="rounded text-indigo-600">
+                          Atende nesta data
+                        </label>
+                      </div>
+                    </div>
+                    <div id="exception-times-box" class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label class="block text-[10px] text-slate-600 mb-0.5">Início</label>
+                        <input type="time" id="exception-open-input" value="13:00" class="w-full px-2 py-1 bg-white border border-amber-200 rounded-lg text-[11px]">
+                      </div>
+                      <div>
+                        <label class="block text-[10px] text-slate-600 mb-0.5">Fim</label>
+                        <input type="time" id="exception-close-input" value="18:00" class="w-full px-2 py-1 bg-white border border-amber-200 rounded-lg text-[11px]">
+                      </div>
+                    </div>
+                    <button type="submit" class="w-full py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl cursor-pointer">+ Salvar Exceção do Profissional</button>
+                  </form>
+                  <div id="date-exceptions-list" class="space-y-1.5"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- EQUIPE E PROFISSIONAIS -->
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+              <button onclick="window.toggleSection('section-staff')" class="w-full p-4 flex justify-between items-center bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800 cursor-pointer">
+                <span><i class="fa-solid fa-user-plus mr-2 text-indigo-600"></i> <span id="staff-form-header-title">Equipe e Profissionais (Cadastro, Edição e Acesso Próprio)</span></span>
+                <i id="icon-section-staff" class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div id="section-staff" class="p-5 hidden space-y-4">
+                <p class="text-[11px] text-slate-500">Cadastre quem atende no salão. Se informar o e-mail, a profissional pode entrar para ver apenas a própria agenda.</p>
+                <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                  <h3 id="staff-form-title" class="font-bold text-slate-900 text-xs uppercase tracking-wider">Novo Profissional</h3>
+                  <button type="button" id="btn-cancel-edit-staff" onclick="window.cancelEditStaff()" class="hidden text-[10px] text-rose-500 font-bold underline cursor-pointer">Cancelar Edição</button>
+                </div>
+                <form onsubmit="window.saveStaff(event)" class="space-y-3 text-xs">
+                  <input type="hidden" id="editing-staff-id" value="">
+                  <input type="text" id="staff-name" placeholder="Nome do Profissional *" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                  <input type="text" id="staff-role" placeholder="Especialidade (ex: Manicure, Cabeleireiro, Barbeiro) *" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                  <input type="text" id="staff-whatsapp" placeholder="WhatsApp do Profissional (ex: 5588999999999) *" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                  <input type="email" id="staff-email" placeholder="E-mail para acesso próprio na agenda (opcional)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
                   <div>
-                    <label class="block text-[10px] text-slate-500 mb-1">Intervalo / Encaixe (min)</label>
-                    <input type="number" id="service-interval" placeholder="0" value="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                    <label class="block text-[10px] text-slate-400 mb-1">Foto do Profissional (Opcional)</label>
+                    <input type="file" id="staff-photo-file" accept="image/*" class="w-full text-slate-500">
                   </div>
-                </div>
+                  <button type="submit" id="btn-save-staff" class="w-full py-2.5 bg-indigo-600 text-white font-bold rounded-xl cursor-pointer">+ Adicionar Profissional</button>
+                </form>
+                <div class="pt-2 border-t border-slate-100"><div id="admin-staff-list" class="space-y-2"></div></div>
+              </div>
+            </div>
 
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Profissionais que realizam:</label>
-                  <div id="service-staff-checkboxes" class="space-y-1.5 max-h-36 overflow-y-auto p-2 bg-slate-50 border border-slate-200 rounded-xl">
-                    <p class="text-[10px] text-slate-400">Cadastre profissionais primeiro.</p>
+            <!-- SERVIÇOS POR CATEGORIA E INTERVALOS -->
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+              <button onclick="window.toggleSection('section-service')" class="w-full p-4 flex justify-between items-center bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800 cursor-pointer">
+                <span><i class="fa-solid fa-scissors mr-2 text-indigo-600"></i> <span id="service-form-header-title">Serviços, Preços, Duração e Encaixes</span></span>
+                <i id="icon-section-service" class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div id="section-service" class="p-5 hidden space-y-4">
+                <p class="text-[11px] text-slate-500">Organize os serviços por categoria. O campo de intervalo serve para pausas entre etapas ou encaixes.</p>
+                <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                  <h3 id="service-form-title" class="font-bold text-slate-900 text-xs uppercase tracking-wider">Novo Serviço</h3>
+                  <button type="button" id="btn-cancel-edit" onclick="window.cancelEditService()" class="hidden text-[10px] text-rose-500 font-bold underline cursor-pointer">Cancelar Edição</button>
+                </div>
+                <form onsubmit="window.saveService(event)" class="space-y-3 text-xs">
+                  <input type="hidden" id="editing-service-id" value="">
+                  <div>
+                    <label class="block text-[10px] text-slate-500 mb-1">Categoria (ex: Cabelo, Unhas, Barba, Estética) *</label>
+                    <input type="text" id="service-category" placeholder="Ex: Cabelo ou Unhas" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
                   </div>
-                </div>
+                  <input type="text" id="service-name" placeholder="Nome do Serviço *" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                  
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <label class="block text-[10px] text-slate-500 mb-1">Ordem na lista</label>
+                      <input type="number" id="service-order" placeholder="0" value="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                    </div>
+                    <div>
+                      <label class="block text-[10px] text-slate-500 mb-1">Pausa / Encaixe (min)</label>
+                      <input type="number" id="service-interval" placeholder="0" value="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                    </div>
+                  </div>
 
-                <input type="number" step="0.01" id="service-price" placeholder="Preço R$ (Vazio = Sob Consulta)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                <input type="number" id="service-duration" placeholder="Duração (minutos)" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                <div>
-                  <label class="block text-[10px] text-slate-400 mb-1">Foto do Serviço (Opcional)</label>
-                  <input type="file" id="service-photo-file" accept="image/*" class="w-full text-slate-500">
-                </div>
-                <button type="submit" id="btn-save-service" class="w-full py-2 bg-indigo-600 text-white font-bold rounded-xl cursor-pointer">+ Adicionar Serviço</button>
-              </form>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Profissionais que realizam:</label>
+                    <div id="service-staff-checkboxes" class="space-y-1.5 max-h-36 overflow-y-auto p-2 bg-slate-50 border border-slate-200 rounded-xl">
+                      <p class="text-[10px] text-slate-400">Cadastre profissionais primeiro.</p>
+                    </div>
+                  </div>
 
-              <div class="pt-4 border-t border-slate-100">
-                <h4 class="font-bold text-slate-900 mb-3 text-xs uppercase">Serviços Cadastrados (Agrupados por Categoria)</h4>
-                <div id="admin-services-list" class="space-y-3"></div>
+                  <input type="number" step="0.01" id="service-price" placeholder="Preço R$ (deixe vazio se for Sob Consulta)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                  <input type="number" id="service-duration" placeholder="Duração em minutos (ex: 45 ou 60) *" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                  <div>
+                    <label class="block text-[10px] text-slate-400 mb-1">Foto do Serviço (Opcional)</label>
+                    <input type="file" id="service-photo-file" accept="image/*" class="w-full text-slate-500">
+                  </div>
+                  <button type="submit" id="btn-save-service" class="w-full py-2.5 bg-indigo-600 text-white font-bold rounded-xl cursor-pointer">+ Adicionar Serviço</button>
+                </form>
+
+                <div class="pt-4 border-t border-slate-100">
+                  <h4 class="font-bold text-slate-900 mb-3 text-xs uppercase">Serviços Cadastrados (Agrupados por Categoria)</h4>
+                  <div id="admin-services-list" class="space-y-3"></div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- BLOCO 4: HISTÓRICO DE AGENDAMENTOS E DATA ÚNICA -->
-          <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-            <button onclick="window.toggleSection('section-bookings')" class="w-full p-4 flex justify-between items-center bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800 cursor-pointer">
-              <span><i class="fa-solid fa-calendar-check mr-2 text-indigo-600"></i> Gestão de Agendamentos (Todos os Profissionais, Data Única e Fechamento)</span>
-              <i id="icon-section-bookings" class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div id="section-bookings" class="p-5 hidden space-y-4 text-xs">
-              
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pb-3 border-b border-slate-100">
-                <button onclick="window.filterBookings('today')" class="py-2 px-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold rounded-xl cursor-pointer">📅 Hoje</button>
-                <button onclick="window.filterBookings('single')" class="py-2 px-3 bg-violet-50 hover:bg-violet-100 text-violet-700 font-bold rounded-xl cursor-pointer">🎯 Data Única</button>
-                <button onclick="window.filterBookings('period')" class="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl cursor-pointer">🔍 Período</button>
-                <button onclick="window.filterBookings('monthly')" class="py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-xl cursor-pointer">📊 Mês</button>
-              </div>
-
-              <div id="filter-single-box" class="hidden p-3 bg-violet-50/50 border border-violet-100 rounded-xl space-y-2">
-                <span class="font-bold text-violet-900">Selecione a Data Específica:</span>
-                <div class="flex gap-2">
-                  <input type="date" id="filter-single-date" class="flex-grow px-2 py-1.5 bg-white border border-violet-200 rounded-lg">
-                  <button onclick="window.applySingleDateFilter()" class="px-4 py-1.5 bg-violet-600 text-white font-bold rounded-lg cursor-pointer">Filtrar Data</button>
-                </div>
-              </div>
-
-              <div id="filter-period-box" class="hidden p-3 bg-slate-50 rounded-xl space-y-2">
-                <span class="font-bold text-slate-700">Selecione o Período:</span>
-                <div class="grid grid-cols-2 gap-2">
-                  <input type="date" id="filter-start-date" class="px-2 py-1.5 bg-white border border-slate-200 rounded-lg">
-                  <input type="date" id="filter-end-date" class="px-2 py-1.5 bg-white border border-slate-200 rounded-lg">
-                </div>
-                <button onclick="window.applyPeriodFilter()" class="w-full py-1.5 bg-indigo-600 text-white font-bold rounded-lg cursor-pointer">Filtrar Período</button>
-              </div>
-
-              <div id="filter-monthly-box" class="hidden p-3 bg-emerald-50/50 border border-emerald-100 rounded-xl space-y-2">
-                <span class="font-bold text-emerald-900">Selecione o Mês e Ano:</span>
-                <div class="flex gap-2">
-                  <input type="month" id="filter-month-input" class="flex-grow px-2 py-1.5 bg-white border border-emerald-200 rounded-lg">
-                  <button onclick="window.applyMonthlyClosing()" class="px-4 py-1.5 bg-emerald-600 text-white font-bold rounded-lg cursor-pointer">Calcular Fechamento</button>
-                </div>
-                <div id="monthly-summary-result" class="pt-2 text-emerald-900 font-semibold"></div>
-              </div>
-
-              <div class="flex gap-2 pt-2">
-                <input type="text" id="admin-search-client-name" placeholder="Ou digite o nome do cliente para histórico..." class="flex-grow px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                <button onclick="window.adminSearchClientHistory()" class="px-4 py-2 bg-indigo-600 text-white font-bold rounded-xl cursor-pointer">Buscar Nome</button>
-              </div>
-              <div id="admin-client-history-result" class="space-y-2"></div>
-
-              <div class="pt-4 border-t border-slate-100">
-                <h4 class="font-bold text-slate-900 mb-3 text-xs uppercase" id="admin-bookings-title">Agendamentos Recentes</h4>
-                <div id="admin-bookings-list" class="space-y-2"></div>
-              </div>
-            </div>
-          </div>
         </div>
 
       </div>
@@ -926,6 +1170,7 @@
     let currentCategoryFilter = '';
     let bookingsListener = null;
     let isSubmittingBooking = false;
+    let aiVariationCounter = 0;
 
     let weeklySchedule = {
       0: { active: false, open: "08:00", close: "18:00" },
@@ -941,6 +1186,239 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     let targetMerchantId = urlParams.get('salao');
+
+    window.updateHeroDemoPreview = function() {
+      const niche = document.getElementById('hero-demo-niche')?.value || 'salao';
+      const titleEl = document.getElementById('hero-demo-title');
+      const slotsEl = document.getElementById('hero-demo-slots');
+      if (!titleEl || !slotsEl) return;
+
+      if (niche === 'barbearia') {
+        titleEl.innerText = 'Barbearia da Serra';
+        slotsEl.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex justify-between items-center">
+            <div>
+              <p class="font-bold text-slate-900">09:30 • Corte Degradê + Barba</p>
+              <p class="text-[10px] text-slate-500">Profissional: Lucas • Confirmado</p>
+            </div>
+            <span class="font-extrabold text-indigo-600 text-[11px]">R$ 60</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 flex justify-between items-center">
+            <div>
+              <p class="font-bold text-slate-900">11:00 • Corte Social</p>
+              <p class="text-[10px] text-slate-500">Profissional: Rafael • Encaixe manual</p>
+            </div>
+            <span class="font-extrabold text-slate-700 text-[11px]">R$ 35</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70 flex justify-between items-center">
+            <div>
+              <p class="font-bold text-emerald-900">15:00 • Horário livre</p>
+              <p class="text-[10px] text-emerald-700">Pronto para receber agendamento</p>
+            </div>
+            <button type="button" onclick="window.openRegisterMode()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10px] cursor-pointer">Testar</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (niche === 'unhas') {
+        titleEl.innerText = 'Espaço Unhas & Glow';
+        slotsEl.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex justify-between items-center">
+            <div>
+              <p class="font-bold text-slate-900">08:30 • Pé e Mão + Esmaltação</p>
+              <p class="text-[10px] text-slate-500">Profissional: Bia • Confirmado</p>
+            </div>
+            <span class="font-extrabold text-indigo-600 text-[11px]">R$ 55</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 flex justify-between items-center">
+            <div>
+              <p class="font-bold text-slate-900">13:30 • Banho de Gel</p>
+              <p class="text-[10px] text-slate-500">Profissional: Bia • Exceção tarde</p>
+            </div>
+            <span class="font-extrabold text-slate-700 text-[11px]">R$ 80</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70 flex justify-between items-center">
+            <div>
+              <p class="font-bold text-emerald-900">16:00 • Horário livre</p>
+              <p class="text-[10px] text-emerald-700">Disponível no link do salão</p>
+            </div>
+            <button type="button" onclick="window.openRegisterMode()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10px] cursor-pointer">Testar</button>
+          </div>
+        `;
+        return;
+      }
+
+      titleEl.innerText = 'Studio Beleza';
+      slotsEl.innerHTML = `
+        <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex justify-between items-center">
+          <div>
+            <p class="font-bold text-slate-900">09:00 • Escova + Hidratação</p>
+            <p class="text-[10px] text-slate-500">Profissional: Ana • Confirmado</p>
+          </div>
+          <span class="font-extrabold text-indigo-600 text-[11px]">R$ 75</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 flex justify-between items-center">
+          <div>
+            <p class="font-bold text-slate-900">10:30 • Corte Feminino</p>
+            <p class="text-[10px] text-slate-500">Profissional: Carla • Novo pelo link</p>
+          </div>
+          <span class="font-extrabold text-slate-700 text-[11px]">R$ 50</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70 flex justify-between items-center">
+          <div>
+            <p class="font-bold text-emerald-900">14:00 • Horário livre</p>
+            <p class="text-[10px] text-emerald-700">Disponível para agendar ou encaixar</p>
+          </div>
+          <button type="button" onclick="window.openRegisterMode()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10px] cursor-pointer">Testar</button>
+        </div>
+      `;
+    };
+
+    function updateOnboardingChecklist() {
+      const badge = document.getElementById('onboarding-progress-badge');
+      const step1 = document.getElementById('step-1-profile');
+      const step2 = document.getElementById('step-2-staff-service');
+      const step3 = document.getElementById('step-3-share');
+      if (!badge || !step1 || !step2 || !step3) return;
+
+      const storeName = (document.getElementById('store-name-input')?.value || '').trim();
+      const wpp = (document.getElementById('store-whatsapp-input')?.value || '').trim();
+      const step1Done = Boolean(storeName && wpp);
+      const step2Done = Boolean(allStaffRaw.length > 0 && allServicesRaw.length > 0);
+      const step3Done = Boolean(window.generatedMerchantLink);
+
+      const completedCount = [step1Done, step2Done, step3Done].filter(Boolean).length;
+      badge.innerText = `${completedCount}/3 concluídos`;
+
+      step1.querySelector('span:last-child').innerText = step1Done ? '✓ Feito' : 'Configurar';
+      step1.querySelector('span:last-child').className = step1Done ? 'font-bold text-emerald-700' : 'font-bold text-indigo-600';
+
+      step2.querySelector('span:last-child').innerText = step2Done ? '✓ Feito' : 'Pendente';
+      step2.querySelector('span:last-child').className = step2Done ? 'font-bold text-emerald-700' : 'font-bold text-amber-600';
+
+      step3.querySelector('span:last-child').innerText = step3Done ? 'Pronto' : 'Aguardando';
+      step3.querySelector('span:last-child').className = step3Done ? 'font-bold text-emerald-700' : 'font-bold text-slate-400';
+    }
+
+    window.openQuickSection = function(sectionId) {
+      const el = document.getElementById(sectionId);
+      const icon = document.getElementById(`icon-${sectionId}`);
+      if (el && el.classList.contains('hidden')) {
+        el.classList.remove('hidden');
+        if (icon) icon.className = "fa-solid fa-chevron-up";
+      }
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    function buildSmartMerchantCopy(goal, tone, customNote) {
+      const storeName = (document.getElementById('store-name-input')?.value || "nosso salão").trim();
+      const linkUrl = window.generatedMerchantLink || window.location.href;
+      const topServices = allServicesRaw
+        .slice(0, 4)
+        .map(s => s.price > 0 ? `${s.name} (R$ ${s.price.toFixed(2).replace('.', ',')})` : s.name);
+      const servicesLine = topServices.length > 0 ? topServices.join(' • ') : 'Atendimento com hora marcada';
+      const detailLine = customNote ? `\n📌 ${customNote}` : '';
+
+      aiVariationCounter++;
+      const variant = aiVariationCounter % 3;
+
+      if (goal === 'encaixe_hoje') {
+        if (tone === 'urgente') {
+          return `⚡ *Vaga de encaixe no ${storeName}!*${detailLine}\n\nAbriu horário na nossa agenda e você pode garantir agora mesmo antes que preencha:\n👉 ${linkUrl}`;
+        }
+        if (variant === 1) {
+          return `✨ *Horário disponível no ${storeName}!*${detailLine}\n\nQuer aproveitar para cuidar do visual sem esperar? Escolha o serviço e reserve direto pelo link:\n📲 ${linkUrl}`;
+        }
+        return `Olá! Temos horário livre na agenda do *${storeName}*${customNote ? ` (${customNote})` : ''}.\n\nGaranta seu horário em poucos segundos pelo link:\n👉 ${linkUrl}`;
+      }
+
+      if (goal === 'reativar_clientes') {
+        if (variant === 1) {
+          return `Oi! Tudo bem? 🌸 Sentimos sua falta por aqui no *${storeName}*!${detailLine}\n\nQuando quiser renovar o visual, nossa agenda online está aberta 24h para você escolher o melhor horário:\n👉 ${linkUrl}`;
+        }
+        return `Olá! Passando para lembrar que no *${storeName}* você pode marcar seu próximo horário sem precisar esperar resposta no WhatsApp.${detailLine}\n\nVeja os dias e horários livres aqui:\n📲 ${linkUrl}`;
+      }
+
+      if (goal === 'legenda_instagram') {
+        return `✨ Seu momento de cuidado no ${storeName}!${detailLine}\n\nServiços: ${servicesLine}\n\nAgende seu horário direto pelo link na bio 👇\n${linkUrl}\n\n#beleza #salao #agendamentoonline #cuidados`;
+      }
+
+      if (goal === 'combo_promocao') {
+        return `💇‍♀️ *Serviços em destaque no ${storeName}:*\n${servicesLine}${detailLine}\n\nEscolha seu horário e profissional direto na nossa agenda online:\n👉 ${linkUrl}`;
+      }
+
+      if (tone === 'direto') {
+        return `Agende seu horário no *${storeName}* em menos de 1 minuto pelo nosso link oficial:\n👉 ${linkUrl}${detailLine}`;
+      }
+      if (variant === 1) {
+        return `✨ *Agendamento Online — ${storeName}*\n\nAgora você escolhe o serviço, o profissional e o horário livre direto pelo celular, sem fila de espera:${detailLine}\n👉 ${linkUrl}`;
+      }
+      return `Olá! Para facilitar seu atendimento no *${storeName}*, agora você pode marcar seu horário a qualquer hora do dia pelo nosso link:${detailLine}\n\n📲 ${linkUrl}`;
+    }
+
+    window.generateMerchantAiText = async function() {
+      const goal = document.getElementById('ai-text-goal').value;
+      const tone = document.getElementById('ai-text-tone').value;
+      const customNote = document.getElementById('ai-text-custom-note').value.trim();
+      const apiKeyInput = document.getElementById('ai-gemini-api-key');
+      const savedKey = (apiKeyInput?.value || localStorage.getItem('ibi_gemini_api_key') || '').trim();
+      if (apiKeyInput && apiKeyInput.value.trim()) {
+        localStorage.setItem('ibi_gemini_api_key', apiKeyInput.value.trim());
+      }
+
+      const btn = document.getElementById('btn-generate-ai-text');
+      const btnSpan = btn ? btn.querySelector('span') : null;
+      const outputBox = document.getElementById('ai-generated-output-box');
+      const textarea = document.getElementById('ai-generated-textarea');
+
+      if (btn) btn.disabled = true;
+      if (btnSpan) btnSpan.innerText = "Gerando texto...";
+
+      try {
+        if (savedKey) {
+          const storeName = (document.getElementById('store-name-input')?.value || "Salão").trim();
+          const linkUrl = window.generatedMerchantLink || window.location.href;
+          const servicesList = allServicesRaw.slice(0, 8).map(s => `${s.name}${s.price > 0 ? ` (R$ ${s.price.toFixed(2)})` : ''}`).join(', ');
+          const prompt = `Crie uma mensagem curta e persuasiva em português do Brasil para o salão "${storeName}". Objetivo: ${goal}. Tom: ${tone}. Detalhe adicional: ${customNote || 'nenhum'}. Serviços do salão: ${servicesList || 'diversos'}. Inclua obrigatoriamente este link de agendamento: ${linkUrl}. Retorne apenas o texto pronto para copiar e enviar, sem introduções.`;
+
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(savedKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }]
+            })
+          });
+
+          if (resp.ok) {
+            const data = await resp.json();
+            const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+            if (aiText) {
+              textarea.value = aiText;
+              outputBox.classList.remove('hidden');
+              return;
+            }
+          }
+        }
+
+        textarea.value = buildSmartMerchantCopy(goal, tone, customNote);
+        outputBox.classList.remove('hidden');
+      } catch (e) {
+        textarea.value = buildSmartMerchantCopy(goal, tone, customNote);
+        outputBox.classList.remove('hidden');
+      } finally {
+        if (btn) btn.disabled = false;
+        if (btnSpan) btnSpan.innerText = "Gerar Texto Agora";
+      }
+    };
+
+    window.shareAiTextWhatsApp = function() {
+      const text = document.getElementById('ai-generated-textarea')?.value?.trim();
+      if (!text) return;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+    };
 
     function getStaffByName(staffName) {
       return allStaffRaw.find(st => st.name === staffName) || null;
@@ -1295,6 +1773,8 @@
       document.getElementById('admin-view').classList.add('hidden');
       document.getElementById('client-bottom-nav').classList.add('hidden');
       document.getElementById('header-landing-actions')?.classList.remove('hidden');
+      document.getElementById('header-nav-links')?.classList.remove('hidden');
+      document.getElementById('header-badge-landing')?.classList.remove('hidden');
       document.getElementById('header-store-name').innerText = 'ibi agenda';
       document.title = 'Ibi Agenda - Agendamento Online para Salões e Estúdios';
     }
@@ -1306,6 +1786,8 @@
       document.getElementById('client-bottom-nav').classList.remove('hidden');
       document.getElementById('client-bottom-nav').classList.add('flex');
       document.getElementById('header-landing-actions')?.classList.add('hidden');
+      document.getElementById('header-nav-links')?.classList.add('hidden');
+      document.getElementById('header-badge-landing')?.classList.add('hidden');
     }
 
     window.handleHeaderBrandClick = function() {
@@ -1338,8 +1820,8 @@
       if (type === 'merchant') {
         title.innerHTML = "Manual do Lojista / Equipe";
         content.innerHTML = `
-          <p><b>1. Agenda no Celular Sem Duplicidade:</b> Ao tocar em Google Agenda ou Agenda Celular (.ics) no painel ou na agenda da profissional, o botão muda para <b>Salvo</b> (e ainda pode ser tocado novamente caso precise refazer).</p>
-          <p><b>2. Primeiro Acesso e Remoção:</b> No primeiro acesso, a profissional cria/confirma sua senha pelo botão de primeiro acesso. Se for removida do salão, o acesso é bloqueado imediatamente.</p>
+          <p><b>1. Gerador de Textos com IA:</b> Abra o bloco do gerador no painel do dono, escolha o objetivo e gere mensagens prontas para WhatsApp e Instagram usando os dados do seu salão.</p>
+          <p><b>2. Agenda no Celular Sem Duplicidade:</b> Ao tocar em Google Agenda ou Agenda Celular (.ics) no painel ou na agenda da profissional, o botão muda para <b>Salvo</b>.</p>
           <p><b>3. Exceções por Profissional:</b> Defina exceções em datas específicas (ex.: dia 26 só à tarde) para um profissional sem afetar o restante da equipe.</p>
         `;
       } else {
@@ -1374,6 +1856,8 @@
         document.getElementById('landing-container').classList.add('hidden');
         document.getElementById('client-container').classList.add('hidden');
         document.getElementById('header-landing-actions')?.classList.add('hidden');
+        document.getElementById('header-nav-links')?.classList.add('hidden');
+        document.getElementById('header-badge-landing')?.classList.add('hidden');
         adminView.classList.remove('hidden');
         document.getElementById('client-bottom-nav').classList.add('hidden');
         document.getElementById('client-bottom-nav').classList.remove('flex');
@@ -1444,6 +1928,8 @@
       document.getElementById('landing-container').classList.add('hidden');
       document.getElementById('client-container').classList.add('hidden');
       document.getElementById('header-landing-actions')?.classList.add('hidden');
+      document.getElementById('header-nav-links')?.classList.add('hidden');
+      document.getElementById('header-badge-landing')?.classList.add('hidden');
       document.getElementById('admin-view').classList.remove('hidden');
       document.getElementById('client-bottom-nav').classList.add('hidden');
       document.getElementById('client-bottom-nav').classList.remove('flex');
@@ -1500,6 +1986,10 @@
       const dateInput = document.getElementById('booking-date');
       const manualDateInput = document.getElementById('manual-booking-date');
       const filterSingleInput = document.getElementById('filter-single-date');
+      const savedApiKey = localStorage.getItem('ibi_gemini_api_key');
+      const apiKeyInput = document.getElementById('ai-gemini-api-key');
+      if (savedApiKey && apiKeyInput) apiKeyInput.value = savedApiKey;
+
       if(dateInput) dateInput.setAttribute('min', today);
       if(manualDateInput) {
         manualDateInput.setAttribute('min', today);
@@ -1566,6 +2056,7 @@
       window.generatedMerchantLink = fullSalonLink;
       const activeStoreName = storeName || document.getElementById('store-name-input').value || "nosso salão";
       renderShareKit(fullSalonLink, activeStoreName);
+      updateOnboardingChecklist();
     }
 
     function renderTrialBanner(settingsData) {
@@ -1972,7 +2463,7 @@
 
         await db.collection('settings').doc(currentUser.uid).set(updateData, { merge: true });
         updateMerchantShareLink(currentUser.uid, slug, name);
-        alert("Perfil, Slug, Endereço e Link de Pagamento salvos!");
+        alert("Perfil, Link Curto, Endereço e Link de Pagamento salvos!");
         loadAdminData();
       } catch (e) { alert("Conexão instável, tente novamente em instantes."); }
     };
@@ -1989,7 +2480,7 @@
       document.getElementById('staff-photo-file').value = '';
 
       document.getElementById('staff-form-title').innerText = "Editar Profissional";
-      document.getElementById('staff-form-header-title').innerText = "Cadastrar e Editar Profissionais (Editando)";
+      document.getElementById('staff-form-header-title').innerText = "Equipe e Profissionais (Editando)";
       document.getElementById('btn-save-staff').innerText = "Salvar Alterações do Profissional";
       document.getElementById('btn-cancel-edit-staff').classList.remove('hidden');
 
@@ -2007,7 +2498,7 @@
       document.getElementById('staff-photo-file').value = '';
 
       document.getElementById('staff-form-title').innerText = "Novo Profissional";
-      document.getElementById('staff-form-header-title').innerText = "Cadastrar e Editar Profissionais (Manicure, Cabeleireiro e Login Individual)";
+      document.getElementById('staff-form-header-title').innerText = "Equipe e Profissionais (Cadastro, Edição e Acesso Próprio)";
       document.getElementById('btn-save-staff').innerText = "+ Adicionar Profissional";
       document.getElementById('btn-cancel-edit-staff').classList.add('hidden');
     };
@@ -2133,7 +2624,7 @@
       manualSelectedTime = booking.time || null;
 
       document.getElementById('manual-booking-form-title').innerText = "Editar Agendamento Manual";
-      document.getElementById('manual-booking-header-title').innerText = "Novo Agendamento Manual (Editando Registro)";
+      document.getElementById('manual-booking-header-title').innerText = "Encaixe Manual (Editando Registro)";
       document.getElementById('btn-save-manual-booking').innerText = "Salvar Alterações do Agendamento";
       document.getElementById('btn-cancel-edit-manual').classList.remove('hidden');
 
@@ -2170,7 +2661,7 @@
       document.getElementById('manual-time-slots-container').innerHTML = '<p class="text-[10px] text-slate-400 col-span-3 text-center py-2">Selecione serviços, profissional e data.</p>';
 
       document.getElementById('manual-booking-form-title').innerText = "Novo Agendamento Manual";
-      document.getElementById('manual-booking-header-title').innerText = "Novo Agendamento Manual (Qualquer Serviço Até o Fechamento)";
+      document.getElementById('manual-booking-header-title').innerText = "Encaixe Manual (Marcar Cliente no Balcão Até o Fechamento)";
       document.getElementById('btn-save-manual-booking').innerText = "Salvar Agendamento Manual";
       document.getElementById('btn-cancel-edit-manual').classList.add('hidden');
     };
@@ -2380,7 +2871,7 @@
       });
 
       document.getElementById('service-form-title').innerText = "Editar Serviço";
-      document.getElementById('service-form-header-title').innerText = "Gerenciar e Cadastrar Serviços (Editando)";
+      document.getElementById('service-form-header-title').innerText = "Serviços, Preços, Duração e Encaixes (Editando)";
       document.getElementById('btn-save-service').innerText = "Salvar Alterações";
       document.getElementById('btn-cancel-edit').classList.remove('hidden');
       
@@ -2401,7 +2892,7 @@
       document.querySelectorAll('.staff-checkbox').forEach(cb => cb.checked = false);
 
       document.getElementById('service-form-title').innerText = "Novo Serviço";
-      document.getElementById('service-form-header-title').innerText = "Gerenciar e Cadastrar Serviços por Categoria";
+      document.getElementById('service-form-header-title').innerText = "Serviços, Preços, Duração e Encaixes";
       document.getElementById('btn-save-service').innerText = "+ Adicionar Serviço";
       document.getElementById('btn-cancel-edit').classList.add('hidden');
     };
@@ -2501,6 +2992,7 @@
 
       servicesArray.sort((a, b) => (a.order || 0) - (b.order || 0));
       allServicesRaw = servicesArray;
+      updateOnboardingChecklist();
 
       const manualServicesDiv = document.getElementById('manual-services-checkboxes');
       if (manualServicesDiv) {
