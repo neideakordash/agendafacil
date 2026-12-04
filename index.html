@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v79 - Ibi Agenda Completo com Hero Interativa, Resumo de Valores Abaixo e Painel Organizado -->
+<!-- v80 - Ibi Agenda com Posicionamento Amplo, Copy Focada em Lucro e Painel Organizado -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -8,7 +8,7 @@
   <!-- TÍTULO E META TAGS PARA O WHATSAPP -->
   <title>Ibi Agenda - Agendamento Online para Salões e Estúdios</title>
   <meta property="og:title" content="Ibi Agenda - Sistema de Agendamento">
-  <meta property="og:description" content="Agende seu horário com facilidade e rapidez. Escolha seus serviços e profissionais.">
+  <meta property="og:description" content="Menos tempo no WhatsApp. Mais lucro na sua cadeira. Agende seu horário com facilidade e rapidez.">
   <meta property="og:image" content="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=500">
   <meta property="og:url" content="https://ibiagenda.com.br">
   <meta property="og:type" content="website">
@@ -50,7 +50,7 @@
         <div class="flex items-center gap-2">
           <h1 class="font-extrabold text-slate-900 text-lg tracking-tight" id="header-store-name">ibi agenda</h1>
           <span id="header-badge-landing" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
-            Serra da Ibiapaba
+            Online
           </span>
         </div>
       </div>
@@ -85,29 +85,28 @@
           <!-- COLUNA ESQUERDA: PROMESSA, CTA E REDUÇÃO DE OBJEÇÃO -->
           <div class="lg:col-span-6 space-y-5 text-left">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">
-              <i class="fa-solid fa-location-dot"></i> Feito para salões e estúdios da Serra da Ibiapaba
+              🚀 Gestão inteligente para salões, barbearias e estúdios
             </div>
 
             <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
-              Agenda cheia, <span class="text-indigo-600">menos faltas</span> e seu dia mais leve.
+              Menos tempo no WhatsApp. <span class="text-indigo-600">Mais lucro na sua cadeira.</span>
             </h2>
 
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Do atendimento individual ao salão com equipe: seu cliente escolhe serviço, profissional e horário livre pelo link, com lembretes no WhatsApp, encaixe manual e agenda do celular sem complicação.
+              Transforme horários vagos em faturamento real. Um sistema inteligente que organiza sua equipe, reduz faltas com lembretes automáticos no WhatsApp e permite encaixes em segundos.
             </p>
 
             <div class="flex flex-col sm:flex-row gap-3 pt-1">
               <button onclick="window.openRegisterMode()" class="px-6 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-2xl text-xs shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
-                <i class="fa-solid fa-rocket"></i> Testar 7 Dias Grátis
+                <i class="fa-solid fa-rocket"></i> Aumentar Meu Faturamento (7 Dias Grátis)
               </button>
               <a href="#secoes-menu" class="px-5 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-2xl text-xs transition flex items-center justify-center gap-2">
-                Ver como funciona
+                Ver na prática
               </a>
             </div>
 
             <div class="space-y-1 pt-1 text-[11px] text-slate-500">
-              <p><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <b>7 dias grátis</b> para testar no seu salão • Depois apenas <b>R$ 50/mês</b>.</p>
-              <p>Sem instalar aplicativo pesado no celular do cliente.</p>
+              <p>✅ <b>7 dias grátis</b> para testar sem compromisso • Depois apenas <b>R$ 50/mês</b>. Agendamento instantâneo pelo navegador, sem baixar aplicativos.</p>
             </div>
           </div>
 
@@ -381,7 +380,7 @@
       <div id="landing-sticky-cta" class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xs border-t border-slate-200 px-4 py-2.5 shadow-lg">
         <div class="max-w-md mx-auto text-center space-y-1">
           <button onclick="window.openRegisterMode()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl text-xs shadow-sm transition cursor-pointer">
-            Criar Conta Grátis (7 Dias)
+            Começar a Lucrar Mais (7 Dias Grátis)
           </button>
           <p class="text-[10px] text-slate-500">
             Após 7 dias: R$ 50/mês • <button type="button" onclick="window.toggleAdminView()" class="underline font-semibold text-indigo-600 cursor-pointer">Já tenho conta</button>
@@ -895,7 +894,7 @@
 
                 <div>
                   <label class="block font-bold text-slate-700 mb-1">Detalhe extra (opcional)</label>
-                  <input type="text" id="ai-text-custom-note" placeholder="Ex.: abriu vaga às 15h com a manicure ou escova com desconto na terça" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                  <input type="text" id="ai-text-custom-note" placeholder="Ex.: abriu vaga às 15h ou promoção da semana" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
                 </div>
 
                 <div>
@@ -941,15 +940,15 @@
                 <form onsubmit="window.saveStoreSettings(event)" class="space-y-3 text-xs">
                   <div>
                     <label class="block font-bold text-slate-700 mb-1">Nome do Salão *</label>
-                    <input type="text" id="store-name-input" placeholder="Ex: Studio Beleza ou Raí Cabeleireiros" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                    <input type="text" id="store-name-input" placeholder="Ex: Studio Beleza" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
                   </div>
                   <div>
                     <label class="block font-bold text-slate-700 mb-1">Link Curto do Salão (sem espaços ou acentos)</label>
-                    <input type="text" id="store-slug-input" placeholder="Ex: raicabeleireiros" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none lowercase">
+                    <input type="text" id="store-slug-input" placeholder="Ex: studiobeleza" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none lowercase">
                   </div>
                   <div>
-                    <label class="block font-bold text-slate-700 mb-1">WhatsApp Principal (com DDD e 55)</label>
-                    <input type="text" id="store-whatsapp-input" placeholder="Ex: 5588999999999" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                    <label class="block font-bold text-slate-700 mb-1">WhatsApp Principal (com DDD e código do país)</label>
+                    <input type="text" id="store-whatsapp-input" placeholder="Ex: 5511999999999" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
                   </div>
                   <div>
                     <label class="block font-bold text-slate-700 mb-1">Endereço do Salão</label>
@@ -1029,7 +1028,7 @@
                   <input type="hidden" id="editing-staff-id" value="">
                   <input type="text" id="staff-name" placeholder="Nome do Profissional *" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
                   <input type="text" id="staff-role" placeholder="Especialidade (ex: Manicure, Cabeleireiro, Barbeiro) *" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                  <input type="text" id="staff-whatsapp" placeholder="WhatsApp do Profissional (ex: 5588999999999) *" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                  <input type="text" id="staff-whatsapp" placeholder="WhatsApp do Profissional (ex: 5511999999999) *" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
                   <input type="email" id="staff-email" placeholder="E-mail para acesso próprio na agenda (opcional)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
                   <div>
                     <label class="block text-[10px] text-slate-400 mb-1">Foto do Profissional (Opcional)</label>
@@ -1194,7 +1193,7 @@
       if (!titleEl || !slotsEl) return;
 
       if (niche === 'barbearia') {
-        titleEl.innerText = 'Barbearia da Serra';
+        titleEl.innerText = 'Barbearia Prime';
         slotsEl.innerHTML = `
           <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex justify-between items-center">
             <div>
@@ -1213,7 +1212,7 @@
           <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70 flex justify-between items-center">
             <div>
               <p class="font-bold text-emerald-900">15:00 • Horário livre</p>
-              <p class="text-[10px] text-emerald-700">Pronto para receber agendamento</p>
+              <p class="text-[10px] text-emerald-700">Pronto para virar faturamento</p>
             </div>
             <button type="button" onclick="window.openRegisterMode()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10px] cursor-pointer">Testar</button>
           </div>
@@ -1241,7 +1240,7 @@
           <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70 flex justify-between items-center">
             <div>
               <p class="font-bold text-emerald-900">16:00 • Horário livre</p>
-              <p class="text-[10px] text-emerald-700">Disponível no link do salão</p>
+              <p class="text-[10px] text-emerald-700">Disponível no link do estúdio</p>
             </div>
             <button type="button" onclick="window.openRegisterMode()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10px] cursor-pointer">Testar</button>
           </div>
