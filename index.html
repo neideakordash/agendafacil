@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v83 - Ibi Agenda com Tela Inicial de Alta Conversão, Área do Cliente Limpa e Botão Fixo Preservado -->
+<!-- v83 - Ibi Agenda com Emblema no Cabeçalho, Landing Conversiva, Área do Cliente Limpa e Seções do Dono por Cores -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -53,7 +53,7 @@
           <div id="brand-icon-fallback" class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-sm shrink-0">
             <i class="fa-solid fa-calendar-check text-sm"></i>
           </div>
-          <img id="brand-header-logo" src="./logo.webp?v=2" alt="Logo Ibi Agenda" onload="window.onBrandLogoLoaded()" onerror="window.onBrandLogoError()" class="hidden h-9 sm:h-10 w-auto max-w-[140px] sm:max-w-[165px] object-contain rounded-lg shrink-0">
+          <img id="brand-header-logo" src="./favicon.webp?v=2" alt="Ibi" onload="window.onBrandLogoLoaded()" onerror="window.onBrandLogoError()" class="hidden h-9 w-9 object-contain rounded-xl shrink-0">
           <h1 class="font-extrabold text-slate-900 text-base sm:text-lg tracking-tight truncate" id="header-store-name">Ibi Agenda</h1>
         </div>
         <span id="header-smart-subtext" class="mt-0.5 inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-indigo-700 leading-tight truncate">
@@ -711,53 +711,60 @@
           </div>
         </div>
 
-        <div id="owner-full-panel" class="space-y-5">
-          <div id="onboarding-checklist-card" class="bg-white rounded-2xl border border-indigo-100 shadow-2xs p-4 space-y-3 text-xs">
+        <!-- PAINEL COMPLETO DO DONO DO SALÃO (SEÇÕES SEPARADAS POR CORES) -->
+        <div id="owner-full-panel" class="space-y-6">
+          <div id="onboarding-checklist-card" class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 space-y-3 text-xs">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h3 class="font-extrabold text-slate-900 text-sm">Primeiros passos do seu salão</h3>
-                <p class="text-[11px] text-slate-500">Siga estes 3 passos simples para deixar sua agenda pronta para os clientes.</p>
+                <p class="text-[11px] text-slate-500">Cada etapa tem uma cor para você localizar tudo com facilidade.</p>
               </div>
-              <span id="onboarding-progress-badge" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold text-[10px] shrink-0">0/3 concluídos</span>
+              <span id="onboarding-progress-badge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-800 font-bold text-[10px] shrink-0">0/3 concluídos</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <button type="button" id="step-1-profile" onclick="window.openQuickSection('section-profile')" class="p-3 rounded-xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-200/80 text-left transition cursor-pointer flex items-center justify-between gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" id="step-1-profile" onclick="window.openQuickSection('section-profile')" class="p-3 rounded-xl bg-amber-50/80 hover:bg-amber-100/70 border border-amber-200/80 text-left transition cursor-pointer flex items-center justify-between gap-2">
                 <div>
-                  <p class="font-bold text-slate-800">1. Dados e Link</p>
-                  <p class="text-[10px] text-slate-500">Nome, WhatsApp e link curto</p>
+                  <p class="font-bold text-amber-950">1. Dados e Link</p>
+                  <p class="text-[10px] text-amber-800/80">Nome, WhatsApp e link curto</p>
                 </div>
-                <span class="font-bold text-indigo-600">Configurar</span>
+                <span class="font-bold text-amber-700">Configurar</span>
               </button>
 
-              <button type="button" id="step-2-staff-service" onclick="window.openQuickSection('section-staff')" class="p-3 rounded-xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-200/80 text-left transition cursor-pointer flex items-center justify-between gap-2">
+              <button type="button" id="step-2-staff-service" onclick="window.openQuickSection('section-staff')" class="p-3 rounded-xl bg-indigo-50/80 hover:bg-indigo-100/70 border border-indigo-200/80 text-left transition cursor-pointer flex items-center justify-between gap-2">
                 <div>
-                  <p class="font-bold text-slate-800">2. Equipe e Serviços</p>
-                  <p class="text-[10px] text-slate-500">Profissionais e procedimentos</p>
+                  <p class="font-bold text-indigo-950">2. Equipe e Serviços</p>
+                  <p class="text-[10px] text-indigo-800/80">Profissionais e procedimentos</p>
                 </div>
-                <span class="font-bold text-amber-600">Pendente</span>
+                <span class="font-bold text-indigo-700">Pendente</span>
               </button>
 
-              <button type="button" id="step-3-share" onclick="window.openQuickSection('section-share-kit')" class="p-3 rounded-xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-200/80 text-left transition cursor-pointer flex items-center justify-between gap-2">
+              <button type="button" id="step-3-share" onclick="window.openQuickSection('section-share-kit')" class="p-3 rounded-xl bg-emerald-50/80 hover:bg-emerald-100/70 border border-emerald-200/80 text-left transition cursor-pointer flex items-center justify-between gap-2">
                 <div>
-                  <p class="font-bold text-slate-800">3. Divulgar Link</p>
-                  <p class="text-[10px] text-slate-500">QR Code, Instagram e WhatsApp</p>
+                  <p class="font-bold text-emerald-950">3. Divulgar Link</p>
+                  <p class="text-[10px] text-emerald-800/80">QR Code, Instagram e WhatsApp</p>
                 </div>
-                <span class="font-bold text-slate-400">Aguardando</span>
+                <span class="font-bold text-emerald-700">Aguardando</span>
               </button>
             </div>
           </div>
 
+          <!-- ÁREA 1: ROTINA DO DIA A DIA (AZUL / INDIGO) -->
           <div class="space-y-3">
             <div class="flex items-center justify-between px-1">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Rotina do dia a dia</span>
-              <span class="text-[11px] text-slate-400">Encaixes, agenda e fechamento</span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">
+                <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> Rotina do dia a dia
+              </span>
+              <span class="text-[11px] font-semibold text-indigo-600/80">Encaixes, agenda e fechamento</span>
             </div>
 
-            <div class="bg-white rounded-2xl border border-indigo-100 shadow-sm overflow-hidden">
-              <button onclick="window.toggleSection('section-manual-booking')" class="w-full p-4 flex justify-between items-center bg-indigo-50/50 hover:bg-indigo-50 font-bold text-xs text-indigo-900 cursor-pointer">
-                <span><i class="fa-solid fa-calendar-plus mr-2 text-indigo-600"></i> <span id="manual-booking-header-title">Encaixe Manual (Marcar Cliente no Balcão Até o Fechamento)</span></span>
-                <i id="icon-section-manual-booking" class="fa-solid fa-chevron-down"></i>
+            <div class="bg-white rounded-2xl border border-indigo-200/90 border-l-4 border-l-indigo-600 shadow-xs overflow-hidden">
+              <button onclick="window.toggleSection('section-manual-booking')" class="w-full p-4 flex justify-between items-center bg-indigo-50/80 hover:bg-indigo-100/70 font-bold text-xs text-indigo-950 cursor-pointer text-left gap-3">
+                <span class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-calendar-plus text-xs"></i></span>
+                  <span id="manual-booking-header-title">Encaixe Manual (Marcar Cliente no Balcão Até o Fechamento)</span>
+                </span>
+                <i id="icon-section-manual-booking" class="fa-solid fa-chevron-down text-indigo-700 shrink-0"></i>
               </button>
               <div id="section-manual-booking" class="p-5 hidden space-y-4">
                 <div class="flex justify-between items-center border-b border-slate-100 pb-2">
@@ -803,10 +810,13 @@
               </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-              <button onclick="window.toggleSection('section-bookings')" class="w-full p-4 flex justify-between items-center bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800 cursor-pointer">
-                <span><i class="fa-solid fa-calendar-check mr-2 text-indigo-600"></i> Agenda, Clientes e Fechamento (Hoje, Data Única, Período e Mês)</span>
-                <i id="icon-section-bookings" class="fa-solid fa-chevron-down"></i>
+            <div class="bg-white rounded-2xl border border-indigo-200/90 border-l-4 border-l-indigo-600 shadow-xs overflow-hidden">
+              <button onclick="window.toggleSection('section-bookings')" class="w-full p-4 flex justify-between items-center bg-indigo-50/60 hover:bg-indigo-100/60 font-bold text-xs text-indigo-950 cursor-pointer text-left gap-3">
+                <span class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-calendar-check text-xs"></i></span>
+                  <span>Agenda, Clientes e Fechamento (Hoje, Data Única, Período e Mês)</span>
+                </span>
+                <i id="icon-section-bookings" class="fa-solid fa-chevron-down text-indigo-700 shrink-0"></i>
               </button>
               <div id="section-bookings" class="p-5 hidden space-y-4 text-xs">
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pb-3 border-b border-slate-100">
@@ -856,16 +866,22 @@
             </div>
           </div>
 
+          <!-- ÁREA 2: DIVULGAÇÃO E MENSAGENS (VERDE / ESMERALDA) -->
           <div class="space-y-3">
             <div class="flex items-center justify-between px-1">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Divulgação e mensagens</span>
-              <span class="text-[11px] text-slate-400">QR Code e textos prontos</span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Divulgação e mensagens
+              </span>
+              <span class="text-[11px] font-semibold text-emerald-600/80">QR Code e textos prontos</span>
             </div>
 
-            <div class="bg-white rounded-2xl border border-violet-100 shadow-sm overflow-hidden">
-              <button onclick="window.toggleSection('section-share-kit')" class="w-full p-4 flex justify-between items-center bg-violet-50/50 hover:bg-violet-50 font-bold text-xs text-violet-900 cursor-pointer">
-                <span><i class="fa-solid fa-qrcode mr-2 text-violet-600"></i> Divulgar Meu Link (QR Code, Bio do Instagram e WhatsApp)</span>
-                <i id="icon-section-share-kit" class="fa-solid fa-chevron-down"></i>
+            <div class="bg-white rounded-2xl border border-emerald-200/90 border-l-4 border-l-emerald-600 shadow-xs overflow-hidden">
+              <button onclick="window.toggleSection('section-share-kit')" class="w-full p-4 flex justify-between items-center bg-emerald-50/80 hover:bg-emerald-100/70 font-bold text-xs text-emerald-950 cursor-pointer text-left gap-3">
+                <span class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-qrcode text-xs"></i></span>
+                  <span>Divulgar Meu Link (QR Code, Bio do Instagram e WhatsApp)</span>
+                </span>
+                <i id="icon-section-share-kit" class="fa-solid fa-chevron-down text-emerald-700 shrink-0"></i>
               </button>
               <div id="section-share-kit" class="p-5 hidden space-y-4 text-xs">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
@@ -889,10 +905,13 @@
               </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-violet-100 shadow-sm overflow-hidden">
-              <button onclick="window.toggleSection('section-ai-copywriter')" class="w-full p-4 flex justify-between items-center bg-violet-50/40 hover:bg-violet-50 font-bold text-xs text-violet-900 cursor-pointer">
-                <span><i class="fa-solid fa-wand-magic-sparkles mr-2 text-violet-600"></i> Gerador de Textos com IA (WhatsApp, Encaixes e Instagram)</span>
-                <i id="icon-section-ai-copywriter" class="fa-solid fa-chevron-down"></i>
+            <div class="bg-white rounded-2xl border border-emerald-200/90 border-l-4 border-l-emerald-600 shadow-xs overflow-hidden">
+              <button onclick="window.toggleSection('section-ai-copywriter')" class="w-full p-4 flex justify-between items-center bg-emerald-50/60 hover:bg-emerald-100/60 font-bold text-xs text-emerald-950 cursor-pointer text-left gap-3">
+                <span class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-wand-magic-sparkles text-xs"></i></span>
+                  <span>Gerador de Textos com IA (WhatsApp, Encaixes e Instagram)</span>
+                </span>
+                <i id="icon-section-ai-copywriter" class="fa-solid fa-chevron-down text-emerald-700 shrink-0"></i>
               </button>
               <div id="section-ai-copywriter" class="p-5 hidden space-y-3 text-xs">
                 <p class="text-[11px] text-slate-500">
@@ -931,7 +950,7 @@
                   <input type="password" id="ai-gemini-api-key" placeholder="Cole sua chave Gemini se quiser geração via API" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none text-[11px]">
                 </div>
 
-                <button type="button" id="btn-generate-ai-text" onclick="window.generateMerchantAiText()" class="w-full py-2.5 bg-violet-600 hover:bg-violet-700 text-white font-bold rounded-xl cursor-pointer flex items-center justify-center gap-2">
+                <button type="button" id="btn-generate-ai-text" onclick="window.generateMerchantAiText()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl cursor-pointer flex items-center justify-center gap-2">
                   <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Gerar Texto Agora</span>
                 </button>
 
@@ -951,16 +970,22 @@
             </div>
           </div>
 
+          <!-- ÁREA 3: CONFIGURAÇÕES DO SALÃO (ÂMBAR / LARANJA) -->
           <div class="space-y-3">
             <div class="flex items-center justify-between px-1">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Configurações do salão</span>
-              <span class="text-[11px] text-slate-400">Perfil, equipe e serviços</span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-700">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Configurações do salão
+              </span>
+              <span class="text-[11px] font-semibold text-amber-700/80">Perfil, equipe e serviços</span>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-              <button onclick="window.toggleSection('section-profile')" class="w-full p-4 flex justify-between items-center bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800 cursor-pointer">
-                <span><i class="fa-solid fa-store mr-2 text-indigo-600"></i> Dados do Salão, Link Curto, Horários e Exceções por Data</span>
-                <i id="icon-section-profile" class="fa-solid fa-chevron-down"></i>
+            <div class="bg-white rounded-2xl border border-amber-200/90 border-l-4 border-l-amber-500 shadow-xs overflow-hidden">
+              <button onclick="window.toggleSection('section-profile')" class="w-full p-4 flex justify-between items-center bg-amber-50/80 hover:bg-amber-100/70 font-bold text-xs text-amber-950 cursor-pointer text-left gap-3">
+                <span class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-store text-xs"></i></span>
+                  <span>Dados do Salão, Link Curto, Horários e Exceções por Data</span>
+                </span>
+                <i id="icon-section-profile" class="fa-solid fa-chevron-down text-amber-700 shrink-0"></i>
               </button>
               <div id="section-profile" class="p-5 hidden space-y-4">
                 <form onsubmit="window.saveStoreSettings(event)" class="space-y-3 text-xs">
@@ -985,11 +1010,11 @@
                     <input type="url" id="store-social-input" placeholder="Link do Instagram (opcional)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
                     <input type="url" id="store-facebook-input" placeholder="Link do Facebook (opcional)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
                     <input type="url" id="store-payment-input" placeholder="Link de Pagamento / Pix (opcional)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                    <input type="file" id="store-logo-file" accept="image/*" class="w-full text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-700">
+                    <input type="file" id="store-logo-file" accept="image/*" class="w-full text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-amber-50 file:text-amber-800">
                   </div>
                   
                   <div class="pt-2 border-t border-slate-100 space-y-2">
-                    <span class="font-bold text-indigo-600">Horários Padrão por Dia da Semana</span>
+                    <span class="font-bold text-amber-700">Horários Padrão por Dia da Semana</span>
                     <div id="schedule-config-container" class="space-y-2"></div>
                   </div>
 
@@ -1037,10 +1062,13 @@
               </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-              <button onclick="window.toggleSection('section-staff')" class="w-full p-4 flex justify-between items-center bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800 cursor-pointer">
-                <span><i class="fa-solid fa-user-plus mr-2 text-indigo-600"></i> <span id="staff-form-header-title">Equipe e Profissionais (Cadastro, Edição e Acesso Próprio)</span></span>
-                <i id="icon-section-staff" class="fa-solid fa-chevron-down"></i>
+            <div class="bg-white rounded-2xl border border-amber-200/90 border-l-4 border-l-amber-500 shadow-xs overflow-hidden">
+              <button onclick="window.toggleSection('section-staff')" class="w-full p-4 flex justify-between items-center bg-amber-50/60 hover:bg-amber-100/60 font-bold text-xs text-amber-950 cursor-pointer text-left gap-3">
+                <span class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-user-plus text-xs"></i></span>
+                  <span id="staff-form-header-title">Equipe e Profissionais (Cadastro, Edição e Acesso Próprio)</span>
+                </span>
+                <i id="icon-section-staff" class="fa-solid fa-chevron-down text-amber-700 shrink-0"></i>
               </button>
               <div id="section-staff" class="p-5 hidden space-y-4">
                 <div class="flex justify-between items-center border-b border-slate-100 pb-2">
@@ -1057,16 +1085,19 @@
                     <label class="block text-[10px] text-slate-400 mb-1">Foto do Profissional (Opcional)</label>
                     <input type="file" id="staff-photo-file" accept="image/*" class="w-full text-slate-500">
                   </div>
-                  <button type="submit" id="btn-save-staff" class="w-full py-2.5 bg-indigo-600 text-white font-bold rounded-xl cursor-pointer">+ Adicionar Profissional</button>
+                  <button type="submit" id="btn-save-staff" class="w-full py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl cursor-pointer">+ Adicionar Profissional</button>
                 </form>
                 <div class="pt-2 border-t border-slate-100"><div id="admin-staff-list" class="space-y-2"></div></div>
               </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-              <button onclick="window.toggleSection('section-service')" class="w-full p-4 flex justify-between items-center bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800 cursor-pointer">
-                <span><i class="fa-solid fa-scissors mr-2 text-indigo-600"></i> <span id="service-form-header-title">Serviços, Preços, Duração e Encaixes</span></span>
-                <i id="icon-section-service" class="fa-solid fa-chevron-down"></i>
+            <div class="bg-white rounded-2xl border border-amber-200/90 border-l-4 border-l-amber-500 shadow-xs overflow-hidden">
+              <button onclick="window.toggleSection('section-service')" class="w-full p-4 flex justify-between items-center bg-amber-50/40 hover:bg-amber-100/50 font-bold text-xs text-amber-950 cursor-pointer text-left gap-3">
+                <span class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-scissors text-xs"></i></span>
+                  <span id="service-form-header-title">Serviços, Preços, Duração e Encaixes</span>
+                </span>
+                <i id="icon-section-service" class="fa-solid fa-chevron-down text-amber-700 shrink-0"></i>
               </button>
               <div id="section-service" class="p-5 hidden space-y-4">
                 <div class="flex justify-between items-center border-b border-slate-100 pb-2">
@@ -1105,7 +1136,7 @@
                     <label class="block text-[10px] text-slate-400 mb-1">Foto do Serviço (Opcional)</label>
                     <input type="file" id="service-photo-file" accept="image/*" class="w-full text-slate-500">
                   </div>
-                  <button type="submit" id="btn-save-service" class="w-full py-2.5 bg-indigo-600 text-white font-bold rounded-xl cursor-pointer">+ Adicionar Serviço</button>
+                  <button type="submit" id="btn-save-service" class="w-full py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl cursor-pointer">+ Adicionar Serviço</button>
                 </form>
 
                 <div class="pt-4 border-t border-slate-100">
@@ -1222,9 +1253,9 @@
       const img = document.getElementById('brand-header-logo');
       const fallback = document.getElementById('brand-icon-fallback');
       const titleEl = document.getElementById('header-store-name');
-      if (img && !targetMerchantId) img.classList.remove('hidden');
-      if (fallback && !targetMerchantId) fallback.classList.add('hidden');
-      if (!targetMerchantId && titleEl) titleEl.classList.add('hidden');
+      if (img) img.classList.remove('hidden');
+      if (fallback) fallback.classList.add('hidden');
+      if (titleEl) titleEl.classList.remove('hidden');
 
       const banner = document.getElementById('landing-logo-banner');
       if (banner && !targetMerchantId) banner.classList.remove('hidden');
@@ -1372,13 +1403,13 @@
       badge.innerText = `${completedCount}/3 concluídos`;
 
       step1.querySelector('span:last-child').innerText = step1Done ? '✓ Feito' : 'Configurar';
-      step1.querySelector('span:last-child').className = step1Done ? 'font-bold text-emerald-700' : 'font-bold text-indigo-600';
+      step1.querySelector('span:last-child').className = step1Done ? 'font-bold text-emerald-700' : 'font-bold text-amber-700';
 
       step2.querySelector('span:last-child').innerText = step2Done ? '✓ Feito' : 'Pendente';
-      step2.querySelector('span:last-child').className = step2Done ? 'font-bold text-emerald-700' : 'font-bold text-amber-600';
+      step2.querySelector('span:last-child').className = step2Done ? 'font-bold text-emerald-700' : 'font-bold text-indigo-700';
 
       step3.querySelector('span:last-child').innerText = step3Done ? 'Pronto' : 'Aguardando';
-      step3.querySelector('span:last-child').className = step3Done ? 'font-bold text-emerald-700' : 'font-bold text-slate-400';
+      step3.querySelector('span:last-child').className = step3Done ? 'font-bold text-emerald-700' : 'font-bold text-emerald-700';
     }
 
     window.openQuickSection = function(sectionId) {
@@ -1852,12 +1883,15 @@
       document.getElementById('client-bottom-nav').classList.add('hidden');
       document.getElementById('header-landing-actions')?.classList.remove('hidden');
       document.getElementById('header-smart-subtext')?.classList.remove('hidden');
-      document.getElementById('brand-header-logo')?.classList.add('hidden');
-      document.getElementById('brand-icon-fallback')?.classList.remove('hidden');
       const titleEl = document.getElementById('header-store-name');
       if (titleEl) {
         titleEl.innerText = 'Ibi Agenda';
         titleEl.classList.remove('hidden');
+      }
+      const logoImg = document.getElementById('brand-header-logo');
+      if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+        logoImg.classList.remove('hidden');
+        document.getElementById('brand-icon-fallback')?.classList.add('hidden');
       }
       const banner = document.getElementById('landing-logo-banner');
       if (banner) banner.classList.remove('hidden');
@@ -1873,8 +1907,6 @@
       document.getElementById('client-bottom-nav').classList.add('flex');
       document.getElementById('header-landing-actions')?.classList.add('hidden');
       document.getElementById('header-smart-subtext')?.classList.add('hidden');
-      document.getElementById('brand-header-logo')?.classList.add('hidden');
-      document.getElementById('brand-icon-fallback')?.classList.remove('hidden');
       document.getElementById('header-store-name')?.classList.remove('hidden');
     }
 
@@ -1946,8 +1978,6 @@
         document.getElementById('client-container').classList.add('hidden');
         document.getElementById('header-landing-actions')?.classList.add('hidden');
         document.getElementById('header-smart-subtext')?.classList.add('hidden');
-        document.getElementById('brand-header-logo')?.classList.add('hidden');
-        document.getElementById('brand-icon-fallback')?.classList.remove('hidden');
         document.getElementById('header-store-name')?.classList.remove('hidden');
         adminView.classList.remove('hidden');
         document.getElementById('client-bottom-nav').classList.add('hidden');
@@ -2021,8 +2051,6 @@
       document.getElementById('client-container').classList.add('hidden');
       document.getElementById('header-landing-actions')?.classList.add('hidden');
       document.getElementById('header-smart-subtext')?.classList.add('hidden');
-      document.getElementById('brand-header-logo')?.classList.add('hidden');
-      document.getElementById('brand-icon-fallback')?.classList.remove('hidden');
       document.getElementById('header-store-name')?.classList.remove('hidden');
       document.getElementById('admin-view').classList.remove('hidden');
       document.getElementById('client-bottom-nav').classList.add('hidden');
@@ -2344,8 +2372,6 @@
       currentUser = user;
       if (user) {
         document.getElementById('header-smart-subtext')?.classList.add('hidden');
-        document.getElementById('brand-header-logo')?.classList.add('hidden');
-        document.getElementById('brand-icon-fallback')?.classList.remove('hidden');
         document.getElementById('header-store-name')?.classList.remove('hidden');
 
         if (isStaffLoginMode) {
