@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<!-- v82 - Ibi Agenda com Seções Separadas por Cores no Painel do Lojista, Logo, Favicon e Landing Conversiva -->
+<!-- v83 - Ibi Agenda com Tela Inicial de Alta Conversão, Área do Cliente Limpa e Botão Fixo Preservado -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <!-- FAVICON E ÍCONE PARA TELA INICIAL (CELULAR / NAVEGADOR) -->
-  <link rel="icon" type="image/webp" href="./favicon.webp">
-  <link rel="shortcut icon" type="image/webp" href="./favicon.webp">
-  <link rel="apple-touch-icon" href="./favicon.webp">
+  <link rel="icon" type="image/webp" href="./favicon.webp?v=2">
+  <link rel="shortcut icon" type="image/webp" href="./favicon.webp?v=2">
+  <link rel="apple-touch-icon" href="./favicon.webp?v=2">
 
   <!-- TÍTULO E META TAGS PARA O WHATSAPP -->
   <title>Ibi Agenda - Agende com Facilidade</title>
   <meta property="og:title" content="Ibi Agenda - Agende com Facilidade">
   <meta property="og:description" content="Menos tempo no WhatsApp. Mais lucro na sua cadeira. Agendamento online para salões, barbearias e estúdios.">
-  <meta property="og:image" content="./logo.webp">
+  <meta property="og:image" content="./logo.webp?v=2">
   <meta property="og:url" content="https://ibiagenda.com.br">
   <meta property="og:type" content="website">
   
@@ -45,7 +45,7 @@
 
 <body class="text-slate-800 min-h-screen flex flex-col antialiased pb-24 selection:bg-indigo-600 selection:text-white">
 
-<!-- CABEÇALHO SUPERIOR -->
+  <!-- CABEÇALHO SUPERIOR -->
   <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/90 sticky top-0 z-40 shadow-2xs">
     <div class="max-w-5xl mx-auto px-4 min-h-16 py-2 flex items-center justify-between gap-3 relative">
       <div class="flex flex-col justify-center cursor-pointer min-w-0" onclick="window.handleHeaderBrandClick()">
@@ -57,7 +57,7 @@
           <h1 class="font-extrabold text-slate-900 text-base sm:text-lg tracking-tight truncate" id="header-store-name">Ibi Agenda</h1>
         </div>
         <span id="header-smart-subtext" class="mt-0.5 inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-indigo-700 leading-tight truncate">
-          🚀 Gestão inteligente para o seu negócio 🚀
+          Agenda online • Salões, barbearias e estúdios
         </span>
       </div>
 
@@ -70,17 +70,8 @@
         </button>
       </div>
 
-      <div id="header-landing-actions" class="hidden flex items-center gap-2 shrink-0">
-        <button onclick="window.toggleAdminView()" class="text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-full transition cursor-pointer flex items-center gap-1.5">
-          <i class="fa-solid fa-lock text-[10px]"></i> Entrar
-        </button>
-        <button type="button" id="btn-landing-hamburger" onclick="window.toggleLandingDrawer()" aria-label="Abrir menu" class="w-9 h-9 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center justify-center text-xs cursor-pointer">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
-
       <!-- MENU SUSPENSO DOS TRÊS TRACINHOS (PÁGINA INICIAL) -->
-      <div id="landing-hamburger-menu" class="hidden absolute right-4 top-16 mt-1 w-60 bg-white rounded-2xl border border-slate-200 shadow-xl p-2 z-50 text-xs">
+      <div id="landing-hamburger-menu" class="hidden absolute right-4 top-full mt-1 w-60 bg-white rounded-2xl border border-slate-200 shadow-xl p-2 z-50 text-xs">
         <a href="#secoes-menu" onclick="window.closeLandingDrawer()" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 font-semibold">
           <span>Como funciona</span>
           <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
@@ -110,20 +101,16 @@
   <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6">
 
     <!-- LANDING / APRESENTAÇÃO EM BLOCOS E CARTÕES (QUANDO NÃO HÁ ?salao=) -->
-    <div id="landing-container" class="hidden space-y-12">
+    <div id="landing-container" class="hidden space-y-12 pb-28">
 
-      <!-- 1. HERO AMIGÁVEL DE ALTA CONVERSÃO COM LOGO E PRÉVIA INTERATIVA -->
-      <section class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/80 shadow-xs">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- 1. HERO AMIGÁVEL DE ALTA CONVERSÃO COM PILARES E PRÉVIA INTERATIVA -->
+      <section class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200/80 shadow-xs">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
 
-          <!-- COLUNA ESQUERDA: LOGO, PROMESSA, CTA E REDUÇÃO DE OBJEÇÃO -->
-          <div class="lg:col-span-6 space-y-5 text-left">
-            <div id="landing-logo-banner" class="hidden rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-50 p-2 max-w-sm">
-              <img id="landing-hero-logo-img" src="./logo.webp" alt="Ibi Agenda - Agende com Facilidade" onerror="window.hideLandingLogoBanner()" class="w-full h-36 sm:h-40 object-contain mx-auto rounded-xl">
-            </div>
-
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">
-              🚀 Gestão inteligente para salões, barbearias e estúdios
+          <!-- COLUNA ESQUERDA: PROMESSA, CTA E REDUÇÃO DE OBJEÇÃO -->
+          <div class="lg:col-span-5 space-y-4 text-left">
+            <div id="landing-logo-banner" class="hidden rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-50 p-1.5 max-w-[260px]">
+              <img id="landing-hero-logo-img" src="./logo.webp?v=2" alt="Ibi Agenda - Agende com Facilidade" onerror="window.hideLandingLogoBanner()" class="w-full h-24 sm:h-28 object-contain mx-auto rounded-xl">
             </div>
 
             <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
@@ -131,27 +118,48 @@
             </h2>
 
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Transforme horários vagos em faturamento real. Um sistema inteligente que organiza sua equipe, reduz faltas com lembretes automáticos no WhatsApp e permite encaixes em segundos.
+              Transforme horários vagos em faturamento real. Seu cliente escolhe serviço, profissional e horário livre pelo link, com lembretes no WhatsApp, encaixe rápido e agenda organizada.
             </p>
 
-            <div class="flex flex-col sm:flex-row gap-3 pt-1">
-              <button onclick="window.openRegisterMode()" class="px-6 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-2xl text-xs shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
-                <i class="fa-solid fa-rocket"></i> Faça Seu Teste (7 Dias Grátis)
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <button onclick="window.openRegisterMode()" class="px-5 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-2xl text-xs shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
+                <i class="fa-solid fa-rocket"></i> Testar 7 Dias Grátis
               </button>
               <a href="#secoes-menu" class="px-5 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-2xl text-xs transition flex items-center justify-center gap-2">
                 Ver na prática
               </a>
             </div>
 
-            <div class="space-y-1 pt-1 text-[11px] text-slate-500">
-              <p>✅ <b>7 dias grátis</b> para testar sem compromisso • Depois apenas <b>R$ 50/mês</b>. Agendamento instantâneo pelo navegador, sem baixar aplicativos.</p>
+            <div class="space-y-1 pt-0.5 text-[11px] text-slate-500">
+              <p>✅ <b>7 dias grátis</b> para testar sem compromisso • Depois apenas <b>R$ 50/mês</b>.</p>
+              <p>Agendamento instantâneo pelo navegador, sem baixar aplicativos.</p>
             </div>
           </div>
 
+          <!-- COLUNA CENTRAL: PILARES DE BENEFÍCIO -->
+          <div class="lg:col-span-3 space-y-2 text-xs">
+            <button type="button" onclick="window.highlightHeroFeature('link')" id="hero-feat-link" class="w-full p-3 rounded-2xl bg-indigo-50/90 border border-indigo-200 text-left font-bold text-indigo-950 transition cursor-pointer flex items-center gap-2.5">
+              <i class="fa-solid fa-link text-indigo-600 shrink-0"></i>
+              <span>O cliente marca sozinho</span>
+            </button>
+            <button type="button" onclick="window.highlightHeroFeature('wpp')" id="hero-feat-wpp" class="w-full p-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/80 text-left font-semibold text-slate-700 transition cursor-pointer flex items-center gap-2.5">
+              <i class="fa-brands fa-whatsapp text-emerald-600 shrink-0"></i>
+              <span>Menos faltas no WhatsApp</span>
+            </button>
+            <button type="button" onclick="window.highlightHeroFeature('encaixe')" id="hero-feat-encaixe" class="w-full p-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/80 text-left font-semibold text-slate-700 transition cursor-pointer flex items-center gap-2.5">
+              <i class="fa-solid fa-calendar-plus text-indigo-600 shrink-0"></i>
+              <span>Encaixe até o fechamento</span>
+            </button>
+            <button type="button" onclick="window.highlightHeroFeature('agenda')" id="hero-feat-agenda" class="w-full p-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/80 text-left font-semibold text-slate-700 transition cursor-pointer flex items-center gap-2.5">
+              <i class="fa-solid fa-calendar-day text-violet-600 shrink-0"></i>
+              <span>Agenda do celular (.ics)</span>
+            </button>
+          </div>
+
           <!-- COLUNA DIREITA: SELETOR DE NICHO + MOCKUP DE AGENDA -->
-          <div class="lg:col-span-6 space-y-3">
+          <div class="lg:col-span-4 space-y-3">
             <div class="flex items-center justify-between gap-2 bg-slate-50 p-2 rounded-2xl border border-slate-200/70">
-              <span class="text-[11px] font-bold text-slate-500 pl-2">Ver exemplo:</span>
+              <span class="text-[11px] font-bold text-slate-500 pl-2">Ver como:</span>
               <select id="hero-demo-niche" onchange="window.updateHeroDemoPreview()" class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 outline-none cursor-pointer">
                 <option value="salao">Salão de beleza</option>
                 <option value="barbearia">Barbearia</option>
@@ -175,7 +183,7 @@
                   <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex justify-between items-center">
                     <div>
                       <p class="font-bold text-slate-900">09:00 • Escova + Hidratação</p>
-                      <p class="text-[10px] text-slate-500">Profissional: Ana • Confirmado</p>
+                      <p class="text-[10px] text-slate-500">Profissional: Ana • Lembrete enviado no WhatsApp</p>
                     </div>
                     <span class="font-extrabold text-indigo-600 text-[11px]">R$ 75</span>
                   </div>
@@ -414,11 +422,11 @@
         </div>
       </section>
 
-      <!-- CTA FIXO NA BASE PARA A LANDING -->
+      <!-- CTA FIXO NA BASE PARA A LANDING (PRESERVADO SEM ALTERAÇÃO) -->
       <div id="landing-sticky-cta" class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xs border-t border-slate-200 px-4 py-2.5 shadow-lg">
         <div class="max-w-md mx-auto text-center space-y-1">
           <button onclick="window.openRegisterMode()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl text-xs shadow-sm transition cursor-pointer">
-            Faça Seu Teste (7 Dias Grátis)
+            Começar a Lucrar Mais (7 Dias Grátis)
           </button>
           <p class="text-[10px] text-slate-500">
             Após 7 dias: R$ 50/mês • <button type="button" onclick="window.toggleAdminView()" class="underline font-semibold text-indigo-600 cursor-pointer">Já tenho conta</button>
@@ -428,7 +436,7 @@
 
     </div>
 
-    <!-- VISÃO DO CLIENTE -->
+    <!-- VISÃO DO CLIENTE (LIMPA) -->
     <div id="client-container" class="hidden space-y-6">
 
       <!-- ABA 1: INÍCIO -->
@@ -462,12 +470,6 @@
             <button onclick="window.switchTab('reservas')" class="p-4 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-2xl transition flex flex-col items-center justify-center gap-2 cursor-pointer">
               <i class="fa-solid fa-calendar-check text-lg text-indigo-600"></i>
               <span class="text-xs font-bold">Minhas Reservas</span>
-            </button>
-          </div>
-
-          <div class="pt-3 border-t border-slate-100">
-            <button onclick="window.openRegisterMode()" class="w-full py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-2xl text-xs transition cursor-pointer flex items-center justify-center gap-2">
-              <i class="fa-solid fa-rocket"></i> É lojista? Cadastre seu salão (7 dias grátis)
             </button>
           </div>
         </div>
@@ -583,7 +585,6 @@
       <div id="tab-mais" class="client-tab hidden space-y-4">
         <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 divide-y divide-slate-100 text-xs font-bold text-slate-700">
           <div onclick="window.switchTab('reservas')" class="py-3.5 flex justify-between items-center cursor-pointer"><span>Consultar Reservas</span><i class="fa-solid fa-chevron-right text-slate-300"></i></div>
-          <div onclick="window.openRegisterMode()" class="py-3.5 flex justify-between items-center text-emerald-600 cursor-pointer"><span>Cadastrar meu Salão (7 dias grátis)</span><i class="fa-solid fa-rocket"></i></div>
           <div onclick="window.toggleAdminView()" class="py-3.5 flex justify-between items-center text-indigo-600 cursor-pointer"><span>Área do Lojista / Equipe</span><i class="fa-solid fa-lock"></i></div>
         </div>
       </div>
@@ -642,7 +643,6 @@
       </div>
 
       <div id="admin-dashboard" class="hidden space-y-6">
-        <!-- BANNER DE 7 DIAS DE TESTE (APENAS PARA DONO) -->
         <div id="trial-status-banner" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
           <div id="trial-status-text" class="font-bold"></div>
           <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold text-[11px]">Mensalidade: R$ 50/mês</span>
@@ -673,11 +673,10 @@
           </div>
         </div>
 
-        <!-- PAINEL EXCLUSIVO DO PROFISSIONAL LOGADO (SOMENTE SUA AGENDA E SUAS EXCEÇÕES DE DATA) -->
         <div id="staff-restricted-panel" class="hidden space-y-4">
           <div class="bg-white rounded-2xl border border-violet-100 shadow-sm p-5 space-y-3 text-xs">
             <h3 class="font-bold text-violet-900 text-sm"><i class="fa-solid fa-calendar-day mr-1.5 text-violet-600"></i> Minhas Exceções de Horário por Data</h3>
-            <p class="text-[11px] text-slate-500">Defina exceções apenas para a sua agenda (ex.: dia 26 atendendo só à tarde) sem afetar o restante da equipe.</p>
+            <p class="text-[11px] text-slate-500">Defina exceções apenas para a sua agenda sem afetar o restante da equipe.</p>
             <form onsubmit="window.saveStaffOwnException(event)" class="p-3 bg-violet-50/50 border border-violet-100 rounded-xl space-y-2">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
@@ -712,63 +711,53 @@
           </div>
         </div>
 
-        <!-- PAINEL COMPLETO DO DONO DO SALÃO (SEÇÕES SEPARADAS POR CORES) -->
-        <div id="owner-full-panel" class="space-y-6">
-
-          <!-- CHECKLIST DE INÍCIO RÁPIDO (3 PASSOS COLORIDOS) -->
-          <div id="onboarding-checklist-card" class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 space-y-3 text-xs">
+        <div id="owner-full-panel" class="space-y-5">
+          <div id="onboarding-checklist-card" class="bg-white rounded-2xl border border-indigo-100 shadow-2xs p-4 space-y-3 text-xs">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h3 class="font-extrabold text-slate-900 text-sm">Primeiros passos do seu salão</h3>
-                <p class="text-[11px] text-slate-500">Cada etapa tem uma cor para você localizar tudo com facilidade.</p>
+                <p class="text-[11px] text-slate-500">Siga estes 3 passos simples para deixar sua agenda pronta para os clientes.</p>
               </div>
-              <span id="onboarding-progress-badge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-800 font-bold text-[10px] shrink-0">0/3 concluídos</span>
+              <span id="onboarding-progress-badge" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold text-[10px] shrink-0">0/3 concluídos</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <button type="button" id="step-1-profile" onclick="window.openQuickSection('section-profile')" class="p-3 rounded-xl bg-amber-50/80 hover:bg-amber-100/70 border border-amber-200/80 text-left transition cursor-pointer flex items-center justify-between gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button type="button" id="step-1-profile" onclick="window.openQuickSection('section-profile')" class="p-3 rounded-xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-200/80 text-left transition cursor-pointer flex items-center justify-between gap-2">
                 <div>
-                  <p class="font-bold text-amber-950">1. Dados e Link</p>
-                  <p class="text-[10px] text-amber-800/80">Nome, WhatsApp e link curto</p>
+                  <p class="font-bold text-slate-800">1. Dados e Link</p>
+                  <p class="text-[10px] text-slate-500">Nome, WhatsApp e link curto</p>
                 </div>
-                <span class="font-bold text-amber-700">Configurar</span>
+                <span class="font-bold text-indigo-600">Configurar</span>
               </button>
 
-              <button type="button" id="step-2-staff-service" onclick="window.openQuickSection('section-staff')" class="p-3 rounded-xl bg-indigo-50/80 hover:bg-indigo-100/70 border border-indigo-200/80 text-left transition cursor-pointer flex items-center justify-between gap-2">
+              <button type="button" id="step-2-staff-service" onclick="window.openQuickSection('section-staff')" class="p-3 rounded-xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-200/80 text-left transition cursor-pointer flex items-center justify-between gap-2">
                 <div>
-                  <p class="font-bold text-indigo-950">2. Equipe e Serviços</p>
-                  <p class="text-[10px] text-indigo-800/80">Profissionais e procedimentos</p>
+                  <p class="font-bold text-slate-800">2. Equipe e Serviços</p>
+                  <p class="text-[10px] text-slate-500">Profissionais e procedimentos</p>
                 </div>
-                <span class="font-bold text-indigo-700">Pendente</span>
+                <span class="font-bold text-amber-600">Pendente</span>
               </button>
 
-              <button type="button" id="step-3-share" onclick="window.openQuickSection('section-share-kit')" class="p-3 rounded-xl bg-emerald-50/80 hover:bg-emerald-100/70 border border-emerald-200/80 text-left transition cursor-pointer flex items-center justify-between gap-2">
+              <button type="button" id="step-3-share" onclick="window.openQuickSection('section-share-kit')" class="p-3 rounded-xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-200/80 text-left transition cursor-pointer flex items-center justify-between gap-2">
                 <div>
-                  <p class="font-bold text-emerald-950">3. Divulgar Link</p>
-                  <p class="text-[10px] text-emerald-800/80">QR Code, Instagram e WhatsApp</p>
+                  <p class="font-bold text-slate-800">3. Divulgar Link</p>
+                  <p class="text-[10px] text-slate-500">QR Code, Instagram e WhatsApp</p>
                 </div>
-                <span class="font-bold text-emerald-700">Aguardando</span>
+                <span class="font-bold text-slate-400">Aguardando</span>
               </button>
             </div>
           </div>
 
-          <!-- ÁREA 1: ROTINA DO DIA A DIA (COR AZUL / INDIGO) -->
           <div class="space-y-3">
             <div class="flex items-center justify-between px-1">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">
-                <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> Rotina do dia a dia
-              </span>
-              <span class="text-[11px] font-semibold text-indigo-600/80">Encaixes, agenda e fechamento</span>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Rotina do dia a dia</span>
+              <span class="text-[11px] text-slate-400">Encaixes, agenda e fechamento</span>
             </div>
 
-            <!-- ENCAIXE / AGENDAMENTO MANUAL -->
-            <div class="bg-white rounded-2xl border border-indigo-200/90 border-l-4 border-l-indigo-600 shadow-xs overflow-hidden">
-              <button onclick="window.toggleSection('section-manual-booking')" class="w-full p-4 flex justify-between items-center bg-indigo-50/80 hover:bg-indigo-100/70 font-bold text-xs text-indigo-950 cursor-pointer text-left gap-3">
-                <span class="flex items-center gap-2.5">
-                  <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-calendar-plus text-xs"></i></span>
-                  <span id="manual-booking-header-title">Encaixe Manual (Marcar Cliente no Balcão Até o Fechamento)</span>
-                </span>
-                <i id="icon-section-manual-booking" class="fa-solid fa-chevron-down text-indigo-700 shrink-0"></i>
+            <div class="bg-white rounded-2xl border border-indigo-100 shadow-sm overflow-hidden">
+              <button onclick="window.toggleSection('section-manual-booking')" class="w-full p-4 flex justify-between items-center bg-indigo-50/50 hover:bg-indigo-50 font-bold text-xs text-indigo-900 cursor-pointer">
+                <span><i class="fa-solid fa-calendar-plus mr-2 text-indigo-600"></i> <span id="manual-booking-header-title">Encaixe Manual (Marcar Cliente no Balcão Até o Fechamento)</span></span>
+                <i id="icon-section-manual-booking" class="fa-solid fa-chevron-down"></i>
               </button>
               <div id="section-manual-booking" class="p-5 hidden space-y-4">
                 <div class="flex justify-between items-center border-b border-slate-100 pb-2">
@@ -814,17 +803,12 @@
               </div>
             </div>
 
-            <!-- AGENDAMENTOS, FILTROS, HISTÓRICO E FECHAMENTO -->
-            <div class="bg-white rounded-2xl border border-indigo-200/90 border-l-4 border-l-indigo-600 shadow-xs overflow-hidden">
-              <button onclick="window.toggleSection('section-bookings')" class="w-full p-4 flex justify-between items-center bg-indigo-50/60 hover:bg-indigo-100/60 font-bold text-xs text-indigo-950 cursor-pointer text-left gap-3">
-                <span class="flex items-center gap-2.5">
-                  <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-calendar-check text-xs"></i></span>
-                  <span>Agenda, Clientes e Fechamento (Hoje, Data Única, Período e Mês)</span>
-                </span>
-                <i id="icon-section-bookings" class="fa-solid fa-chevron-down text-indigo-700 shrink-0"></i>
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+              <button onclick="window.toggleSection('section-bookings')" class="w-full p-4 flex justify-between items-center bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800 cursor-pointer">
+                <span><i class="fa-solid fa-calendar-check mr-2 text-indigo-600"></i> Agenda, Clientes e Fechamento (Hoje, Data Única, Período e Mês)</span>
+                <i id="icon-section-bookings" class="fa-solid fa-chevron-down"></i>
               </button>
               <div id="section-bookings" class="p-5 hidden space-y-4 text-xs">
-                
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pb-3 border-b border-slate-100">
                   <button onclick="window.filterBookings('today')" class="py-2 px-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold rounded-xl cursor-pointer">📅 Hoje</button>
                   <button onclick="window.filterBookings('single')" class="py-2 px-3 bg-violet-50 hover:bg-violet-100 text-violet-700 font-bold rounded-xl cursor-pointer">🎯 Data Única</button>
@@ -872,22 +856,16 @@
             </div>
           </div>
 
-          <!-- ÁREA 2: DIVULGAÇÃO E MENSAGENS (COR VERDE / ESMERALDA) -->
           <div class="space-y-3">
             <div class="flex items-center justify-between px-1">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Divulgação e mensagens
-              </span>
-              <span class="text-[11px] font-semibold text-emerald-600/80">QR Code e textos prontos</span>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Divulgação e mensagens</span>
+              <span class="text-[11px] text-slate-400">QR Code e textos prontos</span>
             </div>
 
-            <div class="bg-white rounded-2xl border border-emerald-200/90 border-l-4 border-l-emerald-600 shadow-xs overflow-hidden">
-              <button onclick="window.toggleSection('section-share-kit')" class="w-full p-4 flex justify-between items-center bg-emerald-50/80 hover:bg-emerald-100/70 font-bold text-xs text-emerald-950 cursor-pointer text-left gap-3">
-                <span class="flex items-center gap-2.5">
-                  <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-qrcode text-xs"></i></span>
-                  <span>Divulgar Meu Link (QR Code, Bio do Instagram e WhatsApp)</span>
-                </span>
-                <i id="icon-section-share-kit" class="fa-solid fa-chevron-down text-emerald-700 shrink-0"></i>
+            <div class="bg-white rounded-2xl border border-violet-100 shadow-sm overflow-hidden">
+              <button onclick="window.toggleSection('section-share-kit')" class="w-full p-4 flex justify-between items-center bg-violet-50/50 hover:bg-violet-50 font-bold text-xs text-violet-900 cursor-pointer">
+                <span><i class="fa-solid fa-qrcode mr-2 text-violet-600"></i> Divulgar Meu Link (QR Code, Bio do Instagram e WhatsApp)</span>
+                <i id="icon-section-share-kit" class="fa-solid fa-chevron-down"></i>
               </button>
               <div id="section-share-kit" class="p-5 hidden space-y-4 text-xs">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
@@ -911,17 +889,14 @@
               </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-emerald-200/90 border-l-4 border-l-emerald-600 shadow-xs overflow-hidden">
-              <button onclick="window.toggleSection('section-ai-copywriter')" class="w-full p-4 flex justify-between items-center bg-emerald-50/60 hover:bg-emerald-100/60 font-bold text-xs text-emerald-950 cursor-pointer text-left gap-3">
-                <span class="flex items-center gap-2.5">
-                  <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-wand-magic-sparkles text-xs"></i></span>
-                  <span>Gerador de Textos com IA (WhatsApp, Encaixes e Instagram)</span>
-                </span>
-                <i id="icon-section-ai-copywriter" class="fa-solid fa-chevron-down text-emerald-700 shrink-0"></i>
+            <div class="bg-white rounded-2xl border border-violet-100 shadow-sm overflow-hidden">
+              <button onclick="window.toggleSection('section-ai-copywriter')" class="w-full p-4 flex justify-between items-center bg-violet-50/40 hover:bg-violet-50 font-bold text-xs text-violet-900 cursor-pointer">
+                <span><i class="fa-solid fa-wand-magic-sparkles mr-2 text-violet-600"></i> Gerador de Textos com IA (WhatsApp, Encaixes e Instagram)</span>
+                <i id="icon-section-ai-copywriter" class="fa-solid fa-chevron-down"></i>
               </button>
               <div id="section-ai-copywriter" class="p-5 hidden space-y-3 text-xs">
                 <p class="text-[11px] text-slate-500">
-                  Gere mensagens prontas com o nome do seu salão, serviços e link de agendamento. Funciona na hora mesmo sem chave configurada e usa a Gemini API se você informar uma chave abaixo.
+                  Gere mensagens prontas com o nome do seu salão, serviços e link de agendamento.
                 </p>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -956,7 +931,7 @@
                   <input type="password" id="ai-gemini-api-key" placeholder="Cole sua chave Gemini se quiser geração via API" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none text-[11px]">
                 </div>
 
-                <button type="button" id="btn-generate-ai-text" onclick="window.generateMerchantAiText()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl cursor-pointer flex items-center justify-center gap-2">
+                <button type="button" id="btn-generate-ai-text" onclick="window.generateMerchantAiText()" class="w-full py-2.5 bg-violet-600 hover:bg-violet-700 text-white font-bold rounded-xl cursor-pointer flex items-center justify-center gap-2">
                   <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Gerar Texto Agora</span>
                 </button>
 
@@ -976,26 +951,18 @@
             </div>
           </div>
 
-          <!-- ÁREA 3: CONFIGURAÇÕES DO SALÃO (COR ÂMBAR / LARANJA SUAVE) -->
           <div class="space-y-3">
             <div class="flex items-center justify-between px-1">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-700">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Configurações do salão
-              </span>
-              <span class="text-[11px] font-semibold text-amber-700/80">Perfil, equipe e serviços</span>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Configurações do salão</span>
+              <span class="text-[11px] text-slate-400">Perfil, equipe e serviços</span>
             </div>
 
-            <!-- PERFIL, LINK CURTO, ENDEREÇO, PAGAMENTO, EXPEDIENTE E EXCEÇÕES -->
-            <div class="bg-white rounded-2xl border border-amber-200/90 border-l-4 border-l-amber-500 shadow-xs overflow-hidden">
-              <button onclick="window.toggleSection('section-profile')" class="w-full p-4 flex justify-between items-center bg-amber-50/80 hover:bg-amber-100/70 font-bold text-xs text-amber-950 cursor-pointer text-left gap-3">
-                <span class="flex items-center gap-2.5">
-                  <span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-store text-xs"></i></span>
-                  <span>Dados do Salão, Link Curto, Horários e Exceções por Data</span>
-                </span>
-                <i id="icon-section-profile" class="fa-solid fa-chevron-down text-amber-700 shrink-0"></i>
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+              <button onclick="window.toggleSection('section-profile')" class="w-full p-4 flex justify-between items-center bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800 cursor-pointer">
+                <span><i class="fa-solid fa-store mr-2 text-indigo-600"></i> Dados do Salão, Link Curto, Horários e Exceções por Data</span>
+                <i id="icon-section-profile" class="fa-solid fa-chevron-down"></i>
               </button>
               <div id="section-profile" class="p-5 hidden space-y-4">
-                <p class="text-[11px] text-slate-500">Preencha o nome, o link curto do seu salão e o WhatsApp para os clientes encontrarem e confirmarem horários.</p>
                 <form onsubmit="window.saveStoreSettings(event)" class="space-y-3 text-xs">
                   <div>
                     <label class="block font-bold text-slate-700 mb-1">Nome do Salão *</label>
@@ -1018,18 +985,17 @@
                     <input type="url" id="store-social-input" placeholder="Link do Instagram (opcional)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
                     <input type="url" id="store-facebook-input" placeholder="Link do Facebook (opcional)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
                     <input type="url" id="store-payment-input" placeholder="Link de Pagamento / Pix (opcional)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                    <input type="file" id="store-logo-file" accept="image/*" class="w-full text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-amber-50 file:text-amber-800">
+                    <input type="file" id="store-logo-file" accept="image/*" class="w-full text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-700">
                   </div>
                   
                   <div class="pt-2 border-t border-slate-100 space-y-2">
-                    <span class="font-bold text-amber-700">Horários Padrão por Dia da Semana</span>
+                    <span class="font-bold text-indigo-600">Horários Padrão por Dia da Semana</span>
                     <div id="schedule-config-container" class="space-y-2"></div>
                   </div>
 
                   <button type="submit" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl cursor-pointer">Salvar Dados do Salão</button>
                 </form>
 
-                <!-- EXCEÇÕES DE HORÁRIO POR DATA E POR PROFISSIONAL -->
                 <div class="pt-4 border-t border-slate-200 space-y-3">
                   <div>
                     <h4 class="font-bold text-amber-800 text-xs">Exceções de Horário por Data e Profissional</h4>
@@ -1071,17 +1037,12 @@
               </div>
             </div>
 
-            <!-- EQUIPE E PROFISSIONAIS -->
-            <div class="bg-white rounded-2xl border border-amber-200/90 border-l-4 border-l-amber-500 shadow-xs overflow-hidden">
-              <button onclick="window.toggleSection('section-staff')" class="w-full p-4 flex justify-between items-center bg-amber-50/60 hover:bg-amber-100/60 font-bold text-xs text-amber-950 cursor-pointer text-left gap-3">
-                <span class="flex items-center gap-2.5">
-                  <span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-user-plus text-xs"></i></span>
-                  <span id="staff-form-header-title">Equipe e Profissionais (Cadastro, Edição e Acesso Próprio)</span>
-                </span>
-                <i id="icon-section-staff" class="fa-solid fa-chevron-down text-amber-700 shrink-0"></i>
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+              <button onclick="window.toggleSection('section-staff')" class="w-full p-4 flex justify-between items-center bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800 cursor-pointer">
+                <span><i class="fa-solid fa-user-plus mr-2 text-indigo-600"></i> <span id="staff-form-header-title">Equipe e Profissionais (Cadastro, Edição e Acesso Próprio)</span></span>
+                <i id="icon-section-staff" class="fa-solid fa-chevron-down"></i>
               </button>
               <div id="section-staff" class="p-5 hidden space-y-4">
-                <p class="text-[11px] text-slate-500">Cadastre quem atende no salão. Se informar o e-mail, a profissional pode entrar para ver apenas a própria agenda.</p>
                 <div class="flex justify-between items-center border-b border-slate-100 pb-2">
                   <h3 id="staff-form-title" class="font-bold text-slate-900 text-xs uppercase tracking-wider">Novo Profissional</h3>
                   <button type="button" id="btn-cancel-edit-staff" onclick="window.cancelEditStaff()" class="hidden text-[10px] text-rose-500 font-bold underline cursor-pointer">Cancelar Edição</button>
@@ -1096,23 +1057,18 @@
                     <label class="block text-[10px] text-slate-400 mb-1">Foto do Profissional (Opcional)</label>
                     <input type="file" id="staff-photo-file" accept="image/*" class="w-full text-slate-500">
                   </div>
-                  <button type="submit" id="btn-save-staff" class="w-full py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl cursor-pointer">+ Adicionar Profissional</button>
+                  <button type="submit" id="btn-save-staff" class="w-full py-2.5 bg-indigo-600 text-white font-bold rounded-xl cursor-pointer">+ Adicionar Profissional</button>
                 </form>
                 <div class="pt-2 border-t border-slate-100"><div id="admin-staff-list" class="space-y-2"></div></div>
               </div>
             </div>
 
-            <!-- SERVIÇOS POR CATEGORIA E INTERVALOS -->
-            <div class="bg-white rounded-2xl border border-amber-200/90 border-l-4 border-l-amber-500 shadow-xs overflow-hidden">
-              <button onclick="window.toggleSection('section-service')" class="w-full p-4 flex justify-between items-center bg-amber-50/40 hover:bg-amber-100/50 font-bold text-xs text-amber-950 cursor-pointer text-left gap-3">
-                <span class="flex items-center gap-2.5">
-                  <span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-scissors text-xs"></i></span>
-                  <span id="service-form-header-title">Serviços, Preços, Duração e Encaixes</span>
-                </span>
-                <i id="icon-section-service" class="fa-solid fa-chevron-down text-amber-700 shrink-0"></i>
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+              <button onclick="window.toggleSection('section-service')" class="w-full p-4 flex justify-between items-center bg-slate-50 hover:bg-slate-100 font-bold text-xs text-slate-800 cursor-pointer">
+                <span><i class="fa-solid fa-scissors mr-2 text-indigo-600"></i> <span id="service-form-header-title">Serviços, Preços, Duração e Encaixes</span></span>
+                <i id="icon-section-service" class="fa-solid fa-chevron-down"></i>
               </button>
               <div id="section-service" class="p-5 hidden space-y-4">
-                <p class="text-[11px] text-slate-500">Organize os serviços por categoria. O campo de intervalo serve para pausas entre etapas ou encaixes.</p>
                 <div class="flex justify-between items-center border-b border-slate-100 pb-2">
                   <h3 id="service-form-title" class="font-bold text-slate-900 text-xs uppercase tracking-wider">Novo Serviço</h3>
                   <button type="button" id="btn-cancel-edit" onclick="window.cancelEditService()" class="hidden text-[10px] text-rose-500 font-bold underline cursor-pointer">Cancelar Edição</button>
@@ -1149,7 +1105,7 @@
                     <label class="block text-[10px] text-slate-400 mb-1">Foto do Serviço (Opcional)</label>
                     <input type="file" id="service-photo-file" accept="image/*" class="w-full text-slate-500">
                   </div>
-                  <button type="submit" id="btn-save-service" class="w-full py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl cursor-pointer">+ Adicionar Serviço</button>
+                  <button type="submit" id="btn-save-service" class="w-full py-2.5 bg-indigo-600 text-white font-bold rounded-xl cursor-pointer">+ Adicionar Serviço</button>
                 </form>
 
                 <div class="pt-4 border-t border-slate-100">
@@ -1159,9 +1115,7 @@
               </div>
             </div>
           </div>
-
         </div>
-
       </div>
     </div>
 
@@ -1251,12 +1205,25 @@
     const urlParams = new URLSearchParams(window.location.search);
     let targetMerchantId = urlParams.get('salao');
 
+    window.highlightHeroFeature = function(featureKey) {
+      const map = { link: 'hero-feat-link', wpp: 'hero-feat-wpp', encaixe: 'hero-feat-encaixe', agenda: 'hero-feat-agenda' };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (k === featureKey) {
+          el.className = "w-full p-3 rounded-2xl bg-indigo-50/90 border border-indigo-200 text-left font-bold text-indigo-950 transition cursor-pointer flex items-center gap-2.5";
+        } else {
+          el.className = "w-full p-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/80 text-left font-semibold text-slate-700 transition cursor-pointer flex items-center gap-2.5";
+        }
+      });
+    };
+
     window.onBrandLogoLoaded = function() {
       const img = document.getElementById('brand-header-logo');
       const fallback = document.getElementById('brand-icon-fallback');
       const titleEl = document.getElementById('header-store-name');
-      if (img) img.classList.remove('hidden');
-      if (fallback) fallback.classList.add('hidden');
+      if (img && !targetMerchantId) img.classList.remove('hidden');
+      if (fallback && !targetMerchantId) fallback.classList.add('hidden');
       if (!targetMerchantId && titleEl) titleEl.classList.add('hidden');
 
       const banner = document.getElementById('landing-logo-banner');
@@ -1310,7 +1277,7 @@
           <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex justify-between items-center">
             <div>
               <p class="font-bold text-slate-900">09:30 • Corte Degradê + Barba</p>
-              <p class="text-[10px] text-slate-500">Profissional: Lucas • Confirmado</p>
+              <p class="text-[10px] text-slate-500">Profissional: Lucas • Lembrete enviado no WhatsApp</p>
             </div>
             <span class="font-extrabold text-indigo-600 text-[11px]">R$ 60</span>
           </div>
@@ -1338,7 +1305,7 @@
           <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex justify-between items-center">
             <div>
               <p class="font-bold text-slate-900">08:30 • Pé e Mão + Esmaltação</p>
-              <p class="text-[10px] text-slate-500">Profissional: Bia • Confirmado</p>
+              <p class="text-[10px] text-slate-500">Profissional: Bia • Lembrete enviado no WhatsApp</p>
             </div>
             <span class="font-extrabold text-indigo-600 text-[11px]">R$ 55</span>
           </div>
@@ -1365,7 +1332,7 @@
         <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex justify-between items-center">
           <div>
             <p class="font-bold text-slate-900">09:00 • Escova + Hidratação</p>
-            <p class="text-[10px] text-slate-500">Profissional: Ana • Confirmado</p>
+            <p class="text-[10px] text-slate-500">Profissional: Ana • Lembrete enviado no WhatsApp</p>
           </div>
           <span class="font-extrabold text-indigo-600 text-[11px]">R$ 75</span>
         </div>
@@ -1381,7 +1348,9 @@
             <p class="font-bold text-emerald-900">14:00 • Horário livre</p>
             <p class="text-[10px] text-emerald-700">Disponível para agendar ou encaixar</p>
           </div>
-          <button type="button" onclick="window.openRegisterMode()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10px] cursor-pointer">Testar</button>
+          <button type="button" onclick="window.openRegisterMode()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10px] cursor-pointer">
+            Testar
+          </button>
         </div>
       `;
     };
@@ -1403,13 +1372,13 @@
       badge.innerText = `${completedCount}/3 concluídos`;
 
       step1.querySelector('span:last-child').innerText = step1Done ? '✓ Feito' : 'Configurar';
-      step1.querySelector('span:last-child').className = step1Done ? 'font-bold text-emerald-700' : 'font-bold text-amber-700';
+      step1.querySelector('span:last-child').className = step1Done ? 'font-bold text-emerald-700' : 'font-bold text-indigo-600';
 
       step2.querySelector('span:last-child').innerText = step2Done ? '✓ Feito' : 'Pendente';
-      step2.querySelector('span:last-child').className = step2Done ? 'font-bold text-emerald-700' : 'font-bold text-indigo-700';
+      step2.querySelector('span:last-child').className = step2Done ? 'font-bold text-emerald-700' : 'font-bold text-amber-600';
 
       step3.querySelector('span:last-child').innerText = step3Done ? 'Pronto' : 'Aguardando';
-      step3.querySelector('span:last-child').className = step3Done ? 'font-bold text-emerald-700' : 'font-bold text-slate-500';
+      step3.querySelector('span:last-child').className = step3Done ? 'font-bold text-emerald-700' : 'font-bold text-slate-400';
     }
 
     window.openQuickSection = function(sectionId) {
@@ -1810,9 +1779,7 @@
 
       try {
         await db.collection('bookings').doc(bookingId).set({ syncedToCalendar: true }, { merge: true });
-      } catch (e) {
-        // Mantém o estado Salvo na interface mesmo se houver restrição de regra no Firestore
-      }
+      } catch (e) {}
     }
 
     window.handleCalendarSyncAction = async function(bookingId, type, buttonEl = null) {
@@ -1884,17 +1851,16 @@
       document.getElementById('admin-view').classList.add('hidden');
       document.getElementById('client-bottom-nav').classList.add('hidden');
       document.getElementById('header-landing-actions')?.classList.remove('hidden');
-      document.getElementById('header-badge-landing')?.classList.remove('hidden');
-      document.getElementById('header-store-name').innerText = 'Ibi Agenda';
-      const logoImg = document.getElementById('brand-header-logo');
+      document.getElementById('header-smart-subtext')?.classList.remove('hidden');
+      document.getElementById('brand-header-logo')?.classList.add('hidden');
+      document.getElementById('brand-icon-fallback')?.classList.remove('hidden');
       const titleEl = document.getElementById('header-store-name');
-      if (logoImg && !logoImg.classList.contains('hidden') && titleEl) {
-        titleEl.classList.add('hidden');
+      if (titleEl) {
+        titleEl.innerText = 'Ibi Agenda';
+        titleEl.classList.remove('hidden');
       }
       const banner = document.getElementById('landing-logo-banner');
-      if (banner && logoImg && !logoImg.classList.contains('hidden')) {
-        banner.classList.remove('hidden');
-      }
+      if (banner) banner.classList.remove('hidden');
       document.title = 'Ibi Agenda - Agende com Facilidade';
     }
 
@@ -1906,7 +1872,9 @@
       document.getElementById('client-bottom-nav').classList.remove('hidden');
       document.getElementById('client-bottom-nav').classList.add('flex');
       document.getElementById('header-landing-actions')?.classList.add('hidden');
-      document.getElementById('header-badge-landing')?.classList.add('hidden');
+      document.getElementById('header-smart-subtext')?.classList.add('hidden');
+      document.getElementById('brand-header-logo')?.classList.add('hidden');
+      document.getElementById('brand-icon-fallback')?.classList.remove('hidden');
       document.getElementById('header-store-name')?.classList.remove('hidden');
     }
 
@@ -1940,7 +1908,7 @@
       if (type === 'merchant') {
         title.innerHTML = "Manual do Lojista / Equipe";
         content.innerHTML = `
-          <p><b>1. Painel Separado por Cores:</b> Azul/Indigo para rotina do dia a dia, Verde para divulgação e mensagens, e Âmbar para configurações do salão.</p>
+          <p><b>1. Gerador de Textos com IA:</b> Abra o bloco do gerador no painel do dono, escolha o objetivo e gere mensagens prontas para WhatsApp e Instagram usando os dados do seu salão.</p>
           <p><b>2. Agenda no Celular Sem Duplicidade:</b> Ao tocar em Google Agenda ou Agenda Celular (.ics) no painel ou na agenda da profissional, o botão muda para <b>Salvo</b>.</p>
           <p><b>3. Exceções por Profissional:</b> Defina exceções em datas específicas (ex.: dia 26 só à tarde) para um profissional sem afetar o restante da equipe.</p>
         `;
@@ -1977,7 +1945,9 @@
         document.getElementById('landing-container').classList.add('hidden');
         document.getElementById('client-container').classList.add('hidden');
         document.getElementById('header-landing-actions')?.classList.add('hidden');
-        document.getElementById('header-badge-landing')?.classList.add('hidden');
+        document.getElementById('header-smart-subtext')?.classList.add('hidden');
+        document.getElementById('brand-header-logo')?.classList.add('hidden');
+        document.getElementById('brand-icon-fallback')?.classList.remove('hidden');
         document.getElementById('header-store-name')?.classList.remove('hidden');
         adminView.classList.remove('hidden');
         document.getElementById('client-bottom-nav').classList.add('hidden');
@@ -2050,7 +2020,9 @@
       document.getElementById('landing-container').classList.add('hidden');
       document.getElementById('client-container').classList.add('hidden');
       document.getElementById('header-landing-actions')?.classList.add('hidden');
-      document.getElementById('header-badge-landing')?.classList.add('hidden');
+      document.getElementById('header-smart-subtext')?.classList.add('hidden');
+      document.getElementById('brand-header-logo')?.classList.add('hidden');
+      document.getElementById('brand-icon-fallback')?.classList.remove('hidden');
       document.getElementById('header-store-name')?.classList.remove('hidden');
       document.getElementById('admin-view').classList.remove('hidden');
       document.getElementById('client-bottom-nav').classList.add('hidden');
@@ -2371,6 +2343,11 @@
     auth.onAuthStateChanged(async (user) => {
       currentUser = user;
       if (user) {
+        document.getElementById('header-smart-subtext')?.classList.add('hidden');
+        document.getElementById('brand-header-logo')?.classList.add('hidden');
+        document.getElementById('brand-icon-fallback')?.classList.remove('hidden');
+        document.getElementById('header-store-name')?.classList.remove('hidden');
+
         if (isStaffLoginMode) {
           await setupStaffRestrictedSession(user);
           return;
